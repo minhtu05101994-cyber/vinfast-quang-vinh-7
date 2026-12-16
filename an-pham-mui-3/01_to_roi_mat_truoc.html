@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Tờ rơi A5 Mặt Trước — VinFast Quang Vinh 7 Vũ Thư</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1480px;
+    height: 2100px;
+    overflow: hidden;
+    font-family: 'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif;
+    background: #F4F7FC;
+    color: #0B1220;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    width: 1480px;
+    height: 2100px;
+    display: flex;
+    flex-direction: column;
+    background: #F4F7FC;
+    position: relative;
+  }
+
+  /* TOP HERO HEADER */
+  .hero {
+    background: linear-gradient(135deg, #071633 0%, #0D2D6B 52%, #1464F4 100%);
+    color: #FFFFFF;
+    padding: 36px 52px 34px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 8px solid #F59E0B;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    right: -120px;
+    top: -120px;
+    width: 520px;
+    height: 520px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(56,189,248,0.28) 0%, rgba(20,100,244,0) 70%);
+  }
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+    position: relative;
+    z-index: 2;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .brand-logo {
+    width: 68px;
+    height: 68px;
+    background: #FFFFFF;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+  }
+  .brand-text .vf-name {
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    line-height: 1.05;
+  }
+  .brand-text .dealer-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: #93C5FD;
+    letter-spacing: 0.8px;
+    margin-top: 3px;
+  }
+  .hotline-box {
+    background: #DC2626;
+    border: 3px solid #FDE047;
+    border-radius: 18px;
+    padding: 12px 26px;
+    text-align: right;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.28);
+  }
+  .hotline-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: #FEF08A;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+  .hotline-num {
+    font-size: 36px;
+    font-weight: 900;
+    color: #FFFFFF;
+    letter-spacing: 1px;
+    line-height: 1.1;
+  }
+
+  .hero-main {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+  }
+  .kicker {
+    display: inline-block;
+    background: rgba(255,255,255,0.14);
+    border: 1.5px solid rgba(255,255,255,0.38);
+    border-radius: 999px;
+    padding: 7px 26px;
+    font-size: 18px;
+    font-weight: 800;
+    color: #FDE047;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .headline {
+    font-size: 56px;
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+    text-transform: uppercase;
+    text-shadow: 0 4px 16px rgba(0,0,0,0.28);
+  }
+  .headline .accent {
+    color: #FDE047;
+  }
+  .sub-pills {
+    margin-top: 18px;
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+  }
+  .sub-pill {
+    background: #FFFFFF;
+    color: #0D2D6B;
+    font-size: 20px;
+    font-weight: 800;
+    padding: 10px 24px;
+    border-radius: 12px;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.16);
+  }
+  .sub-pill.red {
+    background: #FEF3C7;
+    color: #9A3412;
+    border: 2px solid #F59E0B;
+  }
+
+  /* CONTENT AREA */
+  .content {
+    flex: 1;
+    padding: 26px 46px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+  }
+
+  .section-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 22px;
+    border-radius: 14px;
+    color: #FFFFFF;
+  }
+  .section-bar.student {
+    background: linear-gradient(90deg, #0F766E 0%, #0D9488 100%);
+  }
+  .section-bar.worker {
+    background: linear-gradient(90deg, #1E3A8A 0%, #1D4ED8 100%);
+  }
+  .section-bar h2 {
+    font-size: 24px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .section-bar span {
+    font-size: 17px;
+    font-weight: 700;
+    background: rgba(255,255,255,0.2);
+    padding: 5px 16px;
+    border-radius: 999px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .card {
+    background: #FFFFFF;
+    border: 2px solid #DBEAFE;
+    border-radius: 20px;
+    padding: 16px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+    position: relative;
+  }
+  .card-tag {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 5px 12px;
+    border-radius: 8px;
+    text-transform: uppercase;
+    z-index: 2;
+  }
+  .card-tag.teal { background: #CCFBF1; color: #0F766E; border: 1.5px solid #5EEAD4; }
+  .card-tag.blue { background: #DBEAFE; color: #1E40AF; border: 1.5px solid #93C5FD; }
+  .card-tag.hot { background: #FEE2E2; color: #B91C1C; border: 1.5px solid #FCA5A5; }
+
+  .img-wrap {
+    height: 268px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 50% 60%, #EFF6FF 0%, #FFFFFF 75%);
+    border-radius: 14px;
+    margin-bottom: 12px;
+    padding: 12px;
+  }
+  .img-wrap img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+  .model-name {
+    font-size: 24px;
+    font-weight: 900;
+    color: #0B1220;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  .specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .spec-chip {
+    background: #F1F5F9;
+    color: #1E293B;
+    font-size: 14.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 8px;
+    border: 1px solid #CBD5E1;
+  }
+  .price-box {
+    margin-top: auto;
+    background: #FFF1F2;
+    border: 2px solid #FECDD3;
+    border-radius: 14px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+  .price-main {
+    font-size: 28px;
+    font-weight: 900;
+    color: #DC2626;
+    letter-spacing: -0.3px;
+  }
+  .price-sub {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #334155;
+    text-align: right;
+  }
+  .price-sub strong {
+    color: #0D2D6B;
+    display: block;
+    font-size: 16px;
+  }
+
+  /* PROMO BANNER */
+  .promo-box {
+    background: linear-gradient(135deg, #991B1B 0%, #DC2626 55%, #B91C1C 100%);
+    border: 4px solid #FDE047;
+    border-radius: 22px;
+    padding: 20px 28px 22px;
+    color: #FFFFFF;
+    box-shadow: 0 12px 26px rgba(185, 28, 28, 0.24);
+  }
+  .promo-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    border-bottom: 2px dashed rgba(253, 224, 71, 0.55);
+    padding-bottom: 10px;
+  }
+  .promo-title h3 {
+    font-size: 27px;
+    font-weight: 900;
+    color: #FDE047;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .promo-title .tag-ex {
+    background: #FDE047;
+    color: #7F1D1D;
+    font-size: 16px;
+    font-weight: 900;
+    padding: 6px 16px;
+    border-radius: 999px;
+    text-transform: uppercase;
+  }
+  .promo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px 24px;
+  }
+  .promo-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+  .promo-num {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #FDE047;
+    color: #7F1D1D;
+    font-size: 16px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .promo-item .hl {
+    color: #FDE047;
+  }
+
+  .trust-strip {
+    background: #FFFFFF;
+    border: 2.5px solid #1464F4;
+    border-radius: 16px;
+    padding: 16px 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 6px 16px rgba(20, 100, 244, 0.08);
+  }
+  .trust-strip .ts-main {
+    font-size: 20px;
+    font-weight: 900;
+    color: #0D2D6B;
+    text-transform: uppercase;
+  }
+  .trust-strip .ts-sub {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: #334155;
+    margin-top: 2px;
+  }
+  .trust-strip .ts-badge {
+    background: #1464F4;
+    color: #FFFFFF;
+    font-size: 17px;
+    font-weight: 900;
+    padding: 10px 22px;
+    border-radius: 12px;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+
+  /* FOOTER STRIP */
+  .footer {
+    background: #071633;
+    color: #FFFFFF;
+    padding: 20px 46px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 5px solid #38BDF8;
+  }
+  .footer-left .f1 {
+    font-size: 23px;
+    font-weight: 900;
+    color: #FDE047;
+    text-transform: uppercase;
+  }
+  .footer-left .f2 {
+    font-size: 17px;
+    font-weight: 600;
+    color: #E2E8F0;
+    margin-top: 4px;
+  }
+  .footer-right {
+    text-align: right;
+    background: rgba(255,255,255,0.1);
+    border: 1.5px solid rgba(255,255,255,0.28);
+    padding: 10px 20px;
+    border-radius: 14px;
+  }
+  .footer-right .f3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #93C5FD;
+    text-transform: uppercase;
+  }
+  .footer-right .f4 {
+    font-size: 22px;
+    font-weight: 900;
+    color: #FFFFFF;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="hero">
+    <div class="top-bar">
+      <div class="brand">
+        <div class="brand-logo">
+          <svg width="46" height="46" viewBox="0 0 40 40" fill="none">
+            <path d="M5 7 L14.5 7 L20 26.5 L25.5 7 L35 7 L23.2 35 L16.8 35 Z" fill="#0D2D6B"/>
+            <path d="M12.5 7 L15.5 7 L20 22.5 L24.5 7 L27.5 7 L21.4 28 L18.6 28 Z" fill="#1464F4"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="vf-name">VINFAST QUANG VINH 7 — VŨ THƯ</div>
+          <div class="dealer-name">ĐẠI LÝ ỦY QUYỀN CHÍNH HÃNG · KHU MINH TÂN, VŨ THƯ (TRỤC QL10)</div>
+        </div>
+      </div>
+      <div class="hotline-box">
+        <div class="hotline-label">Hotline / Zalo Tư Vấn &amp; Lái Thử</div>
+        <div class="hotline-num">0329.734.916</div>
+      </div>
+    </div>
+
+    <div class="hero-main">
+      <div class="kicker">CHÍNH HÃNG VINFAST · BẢO HÀNH DÀI HẠN · ĐỦ 31 PHIÊN BẢN TẠI SHOWROOM</div>
+      <h1 class="headline">XE MÁY ĐIỆN VINFAST CHỈ TỪ <span class="accent">9,6 TRIỆU</span></h1>
+      <div class="sub-pills">
+        <div class="sub-pill">HỌC SINH KHÔNG CẦN BẰNG LÁI</div>
+        <div class="sub-pill">TIẾT KIỆM 600K - 800K TIỀN XĂNG / THÁNG</div>
+        <div class="sub-pill red">TRẢ GÓP LẤY XE 15 PHÚT</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="content">
+    <!-- ROW 1: HOC SINH -->
+    <div class="section-bar student">
+      <h2>NHÓM 1: XE HỌC SINH THPT / THCS — KHÔNG CẦN BẰNG LÁI</h2>
+      <span>PIN LFP AN TOÀN · CHỐNG NƯỚC IP67</span>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <span class="card-tag teal">Có Bàn Đạp · Rẻ Nhất</span>
+        <div class="img-wrap"><img src="../assets/images/amio-s2.webp" alt="VinFast AMIO"></div>
+        <div class="model-name">VinFast AMIO Bàn Đạp</div>
+        <div class="specs">
+          <span class="spec-chip">Pin LFP 65 km</span>
+          <span class="spec-chip">32 km/h</span>
+          <span class="spec-chip">Nặng 68 kg</span>
+        </div>
+        <div class="price-box">
+          <div class="price-main">9.600.000 đ</div>
+          <div class="price-sub">Bao tên Vũ Thư<strong>10.500.000 đ</strong></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-tag teal">Cá Tính · Hỗ Trợ 2 Pin</span>
+        <div class="img-wrap"><img src="../assets/images/flazz-max.webp" alt="VinFast FLAZZ"></div>
+        <div class="model-name">VinFast FLAZZ (Kèm Pin)</div>
+        <div class="specs">
+          <span class="spec-chip">Tới 135 km (2 pin)</span>
+          <span class="spec-chip">39 km/h</span>
+          <span class="spec-chip">Pin LFP</span>
+        </div>
+        <div class="price-box">
+          <div class="price-main">12.200.000 đ</div>
+          <div class="price-sub">Bao tên Vũ Thư<strong>13.150.000 đ</strong></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-tag hot">Cốp Siêu Đại 35 Lít</span>
+        <div class="img-wrap"><img src="../assets/images/evo-grand-black.webp" alt="VinFast EVO GRANDLITE"></div>
+        <div class="model-name">VinFast EVO GRANDLITE</div>
+        <div class="specs">
+          <span class="spec-chip">Cốp 35L</span>
+          <span class="spec-chip">1.900W · 48 km/h</span>
+          <span class="spec-chip">Tới 134 km</span>
+        </div>
+        <div class="price-box">
+          <div class="price-main">14.500.000 đ</div>
+          <div class="price-sub">Bao tên Vũ Thư<strong>15.500.000 đ</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROW 2: CONG NHAN & GIA DINH -->
+    <div class="section-bar worker">
+      <h2>NHÓM 2: XE CÔNG NHÂN CCN &amp; GIA ĐÌNH — TỐC ĐỘ 70 KM/H (A1)</h2>
+      <span>CHỈ ~9.000 Đ TIỀN ĐIỆN / 100 KM</span>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <span class="card-tag blue">Quốc Dân · Trả Trước ~3,4tr</span>
+        <div class="img-wrap"><img src="../assets/images/evo200-yellow.png" alt="VinFast EVO"></div>
+        <div class="model-name">VinFast EVO (Thuê Pin)</div>
+        <div class="specs">
+          <span class="spec-chip">Tới 203 km</span>
+          <span class="spec-chip">70 km/h</span>
+          <span class="spec-chip">Yên 750 mm</span>
+        </div>
+        <div class="price-box">
+          <div class="price-main">15.800.000 đ</div>
+          <div class="price-sub">Bao tên Vũ Thư<strong>16.950.000 đ</strong></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-tag hot">Bán Chạy · 2 Pin 262 km</span>
+        <div class="img-wrap"><img src="../assets/images/evo-grand-olive.webp" alt="VinFast EVO GRAND"></div>
+        <div class="model-name">VinFast EVO GRAND</div>
+        <div class="specs">
+          <span class="spec-chip">Kèm Pin LFP</span>
+          <span class="spec-chip">Cốp 35L</span>
+          <span class="spec-chip">262 km (2 pin)</span>
+        </div>
+        <div class="price-box">
+          <div class="price-main">19.500.000 đ</div>
+          <div class="price-sub">Bao tên Vũ Thư<strong>20.650.000 đ</strong></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="card-tag blue">Đổi Pin V-Green &lt; 2 Phút</span>
+        <div class="img-wrap"><img src="../assets/images/feliz-s-red.webp" alt="VinFast FELIZ II"></div>
+        <div class="model-name">VinFast FELIZ II (Thuê Pin)</div>
+        <div class="specs">
+          <span class="spec-chip">3.000W cực khỏe</span>
+          <span class="spec-chip">Bánh lớn 14 inch</span>
+          <span class="spec-chip">Tới 156 km</span>
+        </div>
+        <div class="price-box">
+          <div class="price-main">19.000.000 đ</div>
+          <div class="price-sub">Bao tên Vũ Thư<strong>20.300.000 đ</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROMO BOX -->
+    <section class="promo-box">
+      <div class="promo-title">
+        <h3>COMBO 8 QUÀ TẶNG ĐỘC QUYỀN TẠI VINFAST QUANG VINH 7</h3>
+        <span class="tag-ex">CHỈ CÓ TẠI QUANG VINH 7</span>
+      </div>
+      <div class="promo-grid">
+        <div class="promo-item"><span class="promo-num">1</span><span>Tặng ngay <span class="hl">01 BẾP TỪ SUNHOUSE CAO CẤP</span></span></div>
+        <div class="promo-item"><span class="promo-num">2</span><span><span class="hl">HỖ TRỢ MẤT XE 50%</span> giá trị (tối đa 20.000.000 đ)</span></div>
+        <div class="promo-item"><span class="promo-num">3</span><span>Thẻ VIP <span class="hl">BẢO DƯỠNG MIỄN PHÍ 3 NĂM</span> (trị giá 1.200.000 đ)</span></div>
+        <div class="promo-item"><span class="promo-num">4</span><span><span class="hl">CỨU HỘ XE MIỄN PHÍ 1 NĂM</span> bán kính 10 km (1.000.000 đ)</span></div>
+        <div class="promo-item"><span class="promo-num">5</span><span>Tặng <span class="hl">01 MŨ BẢO HIỂM</span> chính hãng Quang Vinh + Thảm + Móc khóa</span></div>
+        <div class="promo-item"><span class="promo-num">6</span><span>Tặng thêm <span class="hl">01 GÓI TTTC 6 THÁNG</span> &amp; Đăng ký biển số trọn gói</span></div>
+      </div>
+    </section>
+
+    <div class="trust-strip">
+      <div>
+        <div class="ts-main">MIỄN PHÍ KIỂM TRA XE ĐIỆN &amp; LÁI THỬ TẠI SHOWROOM VŨ THƯ</div>
+        <div class="ts-sub">Phục vụ Học sinh 6 trường THPT &amp; Công nhân 7 CCN Vũ Thư · Mở cửa 07:30 - 20:00 (Cả Thứ 7 &amp; Chủ Nhật)</div>
+      </div>
+      <div class="ts-badge">GIAO XE TẬN NHÀ</div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-left">
+      <div class="f1">TRẢ GÓP CHỈ CẦN CCCD — DUYỆT 15 PHÚT NHẬN XE ĐI NGAY</div>
+      <div class="f2">Lật mặt sau để quét mã QR xem trọn 31 phiên bản xe &amp; tự tính trả góp ngay trên điện thoại</div>
+    </div>
+    <div class="footer-right">
+      <div class="f3">Cửa Hàng Trưởng Phụ Trách</div>
+      <div class="f4">Anh Tú · 0329.734.916</div>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

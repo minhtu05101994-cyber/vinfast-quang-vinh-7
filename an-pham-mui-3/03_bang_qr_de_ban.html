@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Bảng QR Để Bàn Showroom A5 — VinFast Quang Vinh 7 Vũ Thư</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1480px;
+    height: 2100px;
+    overflow: hidden;
+    font-family: 'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif;
+    background: #FFFFFF;
+    color: #0B1220;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    width: 1480px;
+    height: 2100px;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(180deg, #FFFFFF 0%, #F0F6FF 100%);
+    border: 18px solid #0D2D6B;
+    position: relative;
+  }
+
+  .header {
+    background: linear-gradient(135deg, #071633 0%, #1464F4 100%);
+    color: #FFFFFF;
+    padding: 46px 56px 42px;
+    text-align: center;
+    border-bottom: 10px solid #F59E0B;
+  }
+  .logo-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    background: rgba(255,255,255,0.12);
+    border: 2px solid rgba(255,255,255,0.3);
+    padding: 12px 32px;
+    border-radius: 999px;
+    margin-bottom: 24px;
+  }
+  .logo-row span {
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: 2px;
+  }
+  .header h1 {
+    font-size: 51px;
+    font-weight: 900;
+    line-height: 1.32;
+    text-transform: uppercase;
+    letter-spacing: -0.2px;
+  }
+  .header h1 .gold { color: #FDE047; }
+  .header p {
+    font-size: 24px;
+    font-weight: 700;
+    color: #DBEAFE;
+    margin-top: 14px;
+  }
+
+  .center {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+    padding: 36px 64px;
+    gap: 28px;
+  }
+
+  .qr-stage {
+    background: #FFFFFF;
+    border: 8px solid #1464F4;
+    border-radius: 40px;
+    padding: 40px 54px 36px;
+    box-shadow: 0 24px 60px rgba(20, 100, 244, 0.2);
+    text-align: center;
+    position: relative;
+  }
+  .qr-stage img {
+    width: 710px;
+    height: 710px;
+    display: block;
+    margin: 0 auto;
+  }
+  .scan-pill {
+    margin-top: 24px;
+    background: #DC2626;
+    color: #FFFFFF;
+    font-size: 28px;
+    font-weight: 900;
+    padding: 14px 40px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    display: inline-block;
+    border: 3px solid #FDE047;
+  }
+  .url-text {
+    margin-top: 14px;
+    font-size: 22px;
+    font-weight: 800;
+    color: #1E3A8A;
+    letter-spacing: 0.2px;
+  }
+
+  .features {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .feat {
+    background: #FFFFFF;
+    border: 3px solid #BFDBFE;
+    border-radius: 22px;
+    padding: 24px 20px;
+    text-align: center;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+  }
+  .feat .num {
+    display: inline-block;
+    background: #1464F4;
+    color: #FFFFFF;
+    font-size: 20px;
+    font-weight: 900;
+    padding: 6px 18px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  .feat h3 {
+    font-size: 24px;
+    font-weight: 900;
+    color: #071633;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .feat p {
+    font-size: 19px;
+    font-weight: 600;
+    color: #334155;
+    line-height: 1.35;
+  }
+
+  .footer {
+    background: #071633;
+    color: #FFFFFF;
+    padding: 34px 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 8px solid #38BDF8;
+  }
+  .footer-l .title {
+    font-size: 28px;
+    font-weight: 900;
+    color: #FDE047;
+    text-transform: uppercase;
+  }
+  .footer-l .addr {
+    font-size: 20px;
+    font-weight: 700;
+    color: #E2E8F0;
+    margin-top: 6px;
+  }
+  .footer-r {
+    text-align: right;
+  }
+  .footer-r .lbl {
+    font-size: 17px;
+    font-weight: 700;
+    color: #93C5FD;
+    text-transform: uppercase;
+  }
+  .footer-r .tel {
+    font-size: 46px;
+    font-weight: 900;
+    color: #FFFFFF;
+    line-height: 1.05;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="header">
+    <div class="logo-row">
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+        <path d="M5 7 L14.5 7 L20 26.5 L25.5 7 L35 7 L23.2 35 L16.8 35 Z" fill="#FFFFFF"/>
+        <path d="M12.5 7 L15.5 7 L20 22.5 L24.5 7 L27.5 7 L21.4 28 L18.6 28 Z" fill="#93C5FD"/>
+      </svg>
+      <span>VINFAST QUANG VINH 7 — VŨ THƯ</span>
+    </div>
+    <h1>QUÉT MÃ QR XEM <span class="gold">BẢNG GIÁ 31 XE</span><br>&amp; TÍNH TRẢ GÓP TẠI CHỖ</h1>
+    <p>Showroom Xe Máy Điện VinFast Chính Hãng · Khu Minh Tân, Vũ Thư</p>
+  </header>
+
+  <main class="center">
+    <div class="qr-stage">
+      <img src="qr_vinfast_qv7.svg" alt="QR Showroom VinFast Quang Vinh 7 Vũ Thư">
+      <div class="scan-pill">MỞ ZALO HOẶC CAMERA ĐỂ QUÉT NGAY</div>
+      <div class="url-text">https://giai-phap-so-247.pages.dev/vinfast-quang-vinh-7/</div>
+    </div>
+
+    <div class="features">
+      <div class="feat">
+        <div class="num">BẢNG GIÁ CHUẨN</div>
+        <h3>31 PHIÊN BẢN XE</h3>
+        <p>Đầy đủ giá niêm yết &amp; giá bao tên tuyến Vũ Thư từ 9,6 triệu</p>
+      </div>
+      <div class="feat">
+        <div class="num">DUYỆT 15 PHÚT</div>
+        <h3>TÍNH TRẢ GÓP NHANH</h3>
+        <p>Chọn mức trả trước &amp; kỳ hạn xem ngay tiền góp mỗi tháng</p>
+      </div>
+      <div class="feat">
+        <div class="num">ĐỘC QUYỀN QV7</div>
+        <h3>TẶNG BẾP TỪ SUNHOUSE</h3>
+        <p>Kèm Thẻ VIP 3 năm, Cứu hộ 1 năm &amp; Hỗ trợ mất xe 50%</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-l">
+      <div class="title">CỬA HÀNG TRƯỞNG: NGUYỄN ANH TÚ</div>
+      <div class="addr">Khu Minh Tân, Vũ Thư (Trục QL10) · Mở cửa 07:30 - 20:00 hằng ngày</div>
+    </div>
+    <div class="footer-r">
+      <div class="lbl">Hotline / Zalo Trực Tiếp</div>
+      <div class="tel">0329.734.916</div>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

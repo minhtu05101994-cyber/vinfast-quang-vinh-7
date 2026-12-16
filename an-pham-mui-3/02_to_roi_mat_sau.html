@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Tờ rơi A5 Mặt Sau — VinFast Quang Vinh 7 Vũ Thư</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1480px;
+    height: 2100px;
+    overflow: hidden;
+    font-family: 'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif;
+    background: #F8FAFC;
+    color: #0B1220;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    width: 1480px;
+    height: 2100px;
+    display: flex;
+    flex-direction: column;
+    background: #F8FAFC;
+  }
+
+  /* HEADER */
+  .top-band {
+    background: linear-gradient(135deg, #071633 0%, #1464F4 100%);
+    color: #FFFFFF;
+    padding: 34px 52px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 7px solid #F59E0B;
+  }
+  .top-band h1 {
+    font-size: 38px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    line-height: 1.15;
+  }
+  .top-band p {
+    font-size: 19px;
+    font-weight: 600;
+    color: #DBEAFE;
+    margin-top: 6px;
+  }
+  .badge-save {
+    background: #FDE047;
+    color: #7F1D1D;
+    padding: 14px 26px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.22);
+    flex-shrink: 0;
+  }
+  .badge-save .big {
+    font-size: 34px;
+    font-weight: 900;
+    line-height: 1;
+  }
+  .badge-save .small {
+    font-size: 15px;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .body {
+    flex: 1;
+    padding: 34px 50px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  /* COMPARISON TABLE */
+  .comp-card {
+    background: #FFFFFF;
+    border: 2.5px solid #CBD5E1;
+    border-radius: 22px;
+    padding: 26px 30px;
+    box-shadow: 0 10px 24px rgba(15,23,42,0.06);
+  }
+  .section-title {
+    font-size: 27px;
+    font-weight: 900;
+    color: #0D2D6B;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .section-title .bar {
+    width: 10px;
+    height: 34px;
+    border-radius: 6px;
+    background: #1464F4;
+  }
+  .comp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+  }
+  .comp-col {
+    border-radius: 18px;
+    padding: 22px 24px;
+  }
+  .comp-col.ev {
+    background: linear-gradient(180deg, #ECFDF5 0%, #D1FAE5 100%);
+    border: 3px solid #059669;
+  }
+  .comp-col.gas {
+    background: #F1F5F9;
+    border: 2.5px solid #94A3B8;
+  }
+  .comp-col h3 {
+    font-size: 23px;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .comp-col.ev h3 { color: #065F46; }
+  .comp-col.gas h3 { color: #475569; }
+  .comp-cost {
+    font-size: 46px;
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 6px;
+  }
+  .comp-col.ev .comp-cost { color: #047857; }
+  .comp-col.gas .comp-cost { color: #DC2626; }
+  .comp-unit {
+    font-size: 18px;
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: 14px;
+  }
+  .comp-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #1E293B;
+  }
+  .comp-summary {
+    margin-top: 18px;
+    background: #0D2D6B;
+    color: #FFFFFF;
+    border-radius: 14px;
+    padding: 15px 24px;
+    font-size: 21px;
+    font-weight: 800;
+    text-align: center;
+  }
+  .comp-summary span { color: #FDE047; }
+
+  /* QR HERO BLOCK */
+  .qr-card {
+    background: linear-gradient(135deg, #EFF6FF 0%, #FFFFFF 100%);
+    border: 4px solid #1464F4;
+    border-radius: 26px;
+    padding: 32px 36px;
+    display: grid;
+    grid-template-columns: 440px 1fr;
+    gap: 36px;
+    align-items: center;
+    box-shadow: 0 14px 32px rgba(20, 100, 244, 0.14);
+  }
+  .qr-frame {
+    background: #FFFFFF;
+    border: 4px solid #0D2D6B;
+    border-radius: 24px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1);
+  }
+  .qr-frame img {
+    width: 370px;
+    height: 370px;
+    display: block;
+    margin: 0 auto;
+  }
+  .qr-caption {
+    margin-top: 12px;
+    background: #1464F4;
+    color: #FFFFFF;
+    font-size: 18px;
+    font-weight: 900;
+    padding: 9px 14px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .qr-info h2 {
+    font-size: 36px;
+    font-weight: 900;
+    color: #071633;
+    line-height: 1.18;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .qr-info h2 span { color: #1464F4; }
+  .qr-url {
+    display: inline-block;
+    background: #DBEAFE;
+    color: #1E3A8A;
+    font-size: 18px;
+    font-weight: 800;
+    padding: 8px 18px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border: 1.5px solid #93C5FD;
+  }
+  .qr-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .qr-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #1E293B;
+    line-height: 1.3;
+  }
+  .qr-step .num {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: #1464F4;
+    color: #FFFFFF;
+    font-size: 18px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* 3 COMMITMENT CARDS */
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .pillar {
+    background: #FFFFFF;
+    border: 2px solid #DBEAFE;
+    border-radius: 18px;
+    padding: 20px 22px;
+  }
+  .pillar-head {
+    font-size: 20px;
+    font-weight: 900;
+    color: #1464F4;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .pillar p {
+    font-size: 17.5px;
+    font-weight: 600;
+    color: #334155;
+    line-height: 1.4;
+  }
+
+  .coupon-box {
+    background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+    border: 3.5px dashed #B45309;
+    border-radius: 22px;
+    padding: 24px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .coupon-box .cb-title {
+    font-size: 26px;
+    font-weight: 900;
+    color: #9A3412;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .coupon-box .cb-desc {
+    font-size: 19px;
+    font-weight: 700;
+    color: #1E293B;
+    line-height: 1.38;
+  }
+  .coupon-box .cb-tag {
+    background: #DC2626;
+    color: #FFFFFF;
+    font-size: 20px;
+    font-weight: 900;
+    padding: 16px 26px;
+    border-radius: 16px;
+    text-align: center;
+    text-transform: uppercase;
+    flex-shrink: 0;
+    line-height: 1.2;
+  }
+
+  /* FOOTER CONTACT */
+  .contact-footer {
+    background: linear-gradient(135deg, #071633 0%, #0D2D6B 100%);
+    color: #FFFFFF;
+    padding: 32px 50px;
+    border-top: 8px solid #F59E0B;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+  }
+  .cf-left .co {
+    font-size: 16px;
+    font-weight: 700;
+    color: #93C5FD;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+  }
+  .cf-left .store {
+    font-size: 32px;
+    font-weight: 900;
+    color: #FDE047;
+    margin: 4px 0 8px;
+    text-transform: uppercase;
+  }
+  .cf-left .line {
+    font-size: 19px;
+    font-weight: 700;
+    color: #F8FAFC;
+    margin-top: 4px;
+  }
+  .cf-right {
+    background: #DC2626;
+    border: 3.5px solid #FDE047;
+    border-radius: 20px;
+    padding: 18px 30px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+  .cf-right .role {
+    font-size: 16px;
+    font-weight: 800;
+    color: #FEF08A;
+    text-transform: uppercase;
+  }
+  .cf-right .name {
+    font-size: 22px;
+    font-weight: 900;
+    color: #FFFFFF;
+    margin-top: 2px;
+  }
+  .cf-right .phone {
+    font-size: 40px;
+    font-weight: 900;
+    color: #FFFFFF;
+    letter-spacing: 1px;
+    margin-top: 2px;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top-band">
+    <div>
+      <h1>ĐỔI XE XĂNG SANG XE ĐIỆN VINFAST</h1>
+      <p>Bài toán thực tế cho Công nhân 7 Cụm Công Nghiệp &amp; Gia đình tại Vũ Thư</p>
+    </div>
+    <div class="badge-save">
+      <div class="big">RẺ HƠN 6,6 LẦN</div>
+      <div class="small">Chi phí nhiên liệu / 100 km</div>
+    </div>
+  </header>
+
+  <main class="body">
+    <!-- SECTION 1: SO SANH XANG VS DIEN -->
+    <section class="comp-card">
+      <div class="section-title"><span class="bar"></span>SO SÁNH CHI PHÍ ĐI LẠI THỰC TẾ MỖI THÁNG (1.000 KM / THÁNG)</div>
+      <div class="comp-grid">
+        <div class="comp-col ev">
+          <h3>XE MÁY ĐIỆN VINFAST PIN LFP</h3>
+          <div class="comp-cost">~9.000 đ / 100 km</div>
+          <div class="comp-unit">Đi làm cả tháng (1.000 km) chỉ tốn ~90.000 đ tiền điện</div>
+          <ul class="comp-list">
+            <li>- Không tốn tiền thay dầu nhớt, bugi, lọc gió hằng tháng</li>
+            <li>- Pin LFP chống cháy nổ, tuổi thọ bền bỉ, chuẩn kháng nước IP67</li>
+            <li>- Bảo dưỡng miễn phí 3 năm bằng Thẻ VIP tại Quang Vinh 7</li>
+          </ul>
+        </div>
+        <div class="comp-col gas">
+          <h3>XE MÁY XĂNG PHỔ THÔNG</h3>
+          <div class="comp-cost">~60.000 đ / 100 km</div>
+          <div class="comp-unit">Đi làm cả tháng (1.000 km) tốn ~600.000 đ tiền xăng</div>
+          <ul class="comp-list">
+            <li>- Tốn thêm 150.000 - 250.000 đ/tháng chi phí dầu máy, bảo dưỡng</li>
+            <li>- Giá xăng biến động liên tục, tiếng ồn &amp; khói bụi nóng máy</li>
+            <li>- Tổng chi phí vận hành 1 năm tốn từ 8 đến 10 triệu đồng</li>
+          </ul>
+        </div>
+      </div>
+      <div class="comp-summary">
+        TIẾT KIỆM NGAY <span>500.000 - 700.000 Đ / THÁNG</span> — TIỀN XĂNG TIẾT KIỆM ĐỦ GÁNH MỘT PHẦN TIỀN TRẢ GÓP XE!
+      </div>
+    </section>
+
+    <!-- SECTION 2: QR CODE CENTRAL -->
+    <section class="qr-card">
+      <div class="qr-frame">
+        <img src="qr_vinfast_qv7.svg" alt="QR Showroom VinFast Quang Vinh 7 Vũ Thư">
+        <div class="qr-caption">QUÉT ZALO / CAMERA NGAY</div>
+      </div>
+      <div class="qr-info">
+        <h2>QUÉT MÃ QR XEM TRỌN <span>31 PHIÊN BẢN XE</span> &amp; TÍNH TRẢ GÓP</h2>
+        <div class="qr-url">giai-phap-so-247.pages.dev/vinfast-quang-vinh-7</div>
+        <div class="qr-steps">
+          <div class="qr-step">
+            <span class="num">1</span>
+            <span>Xem đủ <strong>11 dòng xe Không Bằng Lái</strong> &amp; <strong>20 dòng xe A1</strong> đời mới nhất 2026</span>
+          </div>
+          <div class="qr-step">
+            <span class="num">2</span>
+            <span>Hiển thị minh bạch <strong>Giá xe niêm yết + Giá bao tên tuyến Vũ Thư</strong></span>
+          </div>
+          <div class="qr-step">
+            <span class="num">3</span>
+            <span><strong>Tự tính bảng trả góp</strong> theo kỳ hạn 6 - 9 - 12 - 18 tháng ngay trên điện thoại</span>
+          </div>
+          <div class="qr-step">
+            <span class="num">4</span>
+            <span><strong>Đăng ký lái thử miễn phí</strong> &amp; giữ suất tặng <strong>Bếp từ Sunhouse</strong> trong ngày</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: 3 CAM KET -->
+    <section class="pillars">
+      <div class="pillar">
+        <div class="pillar-head">01. Trả Góp Nhanh 15 Phút</div>
+        <p>Thủ tục gọn nhẹ chỉ cần CCCD gắn chip. Trả trước chỉ từ 20% (~3,4 triệu) nhận xe đi ngay trong ngày.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-head">02. Giao Xe Tận Nhà Miễn Phí</div>
+        <p>Hỗ trợ đăng ký biển số trọn gói, giao xe tận sân cho phụ huynh và công nhân toàn khu vực Vũ Thư &amp; lân cận.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-head">03. Xưởng Dịch Vụ Chính Hãng</div>
+        <p>Kiểm tra xe điện miễn phí, bảo hành chuẩn hãng VinFast, phụ tùng chính hãng và cứu hộ tận nơi bán kính 10 km.</p>
+      </div>
+    </section>
+
+    <section class="coupon-box">
+      <div>
+        <div class="cb-title">ĐẶC QUYỀN KHI MANG TỜ RƠI NÀY TỚI SHOWROOM VŨ THƯ</div>
+        <div class="cb-desc">Học sinh các trường THPT (Hùng Vương, GDTX, Nguyễn Trãi, Vũ Tiên, Lý Bôn, Phạm Quang Thẩm) &amp; Công nhân 7 CCN Vũ Thư được <strong>lái thử miễn phí đủ 31 phiên bản</strong> và ưu tiên giữ trọn <strong>Combo 8 Quà Tặng + Bếp từ Sunhouse</strong> trong ngày.</div>
+      </div>
+      <div class="cb-tag">GIỮ SUẤT QUÀ<br>TRONG NGÀY</div>
+    </section>
+  </main>
+
+  <footer class="contact-footer">
+    <div class="cf-left">
+      <div class="co">CÔNG TY TNHH KINH DOANH DỊCH VỤ QUANG VINH · MSDN: 1001012641</div>
+      <div class="store">SHOWROOM VINFAST QUANG VINH 7 — VŨ THƯ</div>
+      <div class="line">Địa chỉ: Khu Minh Tân, xã Vũ Thư (Thị trấn Vũ Thư cũ), trục Quốc lộ 10</div>
+      <div class="line">Giờ mở cửa: 07:30 - 20:00 hằng ngày (Làm việc cả Thứ 7 &amp; Chủ Nhật)</div>
+    </div>
+    <div class="cf-right">
+      <div class="role">Cửa Hàng Trưởng Tư Vấn Trực Tiếp</div>
+      <div class="name">NGUYỄN ANH TÚ</div>
+      <div class="phone">0329.734.916</div>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
