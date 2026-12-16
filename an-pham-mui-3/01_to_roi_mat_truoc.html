@@ -30,7 +30,7 @@
   .hero {
     background: linear-gradient(135deg, #071633 0%, #0D2D6B 52%, #1464F4 100%);
     color: #FFFFFF;
-    padding: 36px 52px 34px;
+    padding: 36px 48px 34px;
     position: relative;
     overflow: hidden;
     border-bottom: 8px solid #F59E0B;
@@ -49,7 +49,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 22px;
+    margin-bottom: 24px;
     position: relative;
     z-index: 2;
   }
@@ -59,35 +59,37 @@
     gap: 16px;
   }
   .brand-logo {
-    width: 68px;
-    height: 68px;
+    width: 72px;
+    height: 72px;
     background: #FFFFFF;
     border-radius: 16px;
     display: flex;
     align-items: center;
     justify-content: center;
     box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+    flex-shrink: 0;
   }
   .brand-text .vf-name {
-    font-size: 32px;
+    font-size: 33px;
     font-weight: 900;
-    letter-spacing: 2px;
-    line-height: 1.05;
+    letter-spacing: 1.6px;
+    line-height: 1.08;
   }
   .brand-text .dealer-name {
     font-size: 18px;
     font-weight: 700;
     color: #93C5FD;
-    letter-spacing: 0.8px;
-    margin-top: 3px;
+    letter-spacing: 0.6px;
+    margin-top: 4px;
   }
   .hotline-box {
     background: #DC2626;
     border: 3px solid #FDE047;
     border-radius: 18px;
-    padding: 12px 26px;
+    padding: 12px 24px;
     text-align: right;
     box-shadow: 0 10px 24px rgba(0,0,0,0.28);
+    flex-shrink: 0;
   }
   .hotline-label {
     font-size: 15px;
@@ -101,7 +103,7 @@
     font-weight: 900;
     color: #FFFFFF;
     letter-spacing: 0.4px;
-    line-height: 1.15;
+    line-height: 1.18;
     white-space: nowrap;
   }
 
@@ -110,24 +112,11 @@
     z-index: 2;
     text-align: center;
   }
-  .kicker {
-    display: inline-block;
-    background: rgba(255,255,255,0.14);
-    border: 1.5px solid rgba(255,255,255,0.38);
-    border-radius: 999px;
-    padding: 7px 26px;
-    font-size: 18px;
-    font-weight: 800;
-    color: #FDE047;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    margin-bottom: 14px;
-  }
   .headline {
-    font-size: 56px;
+    font-size: 62px;
     font-weight: 900;
-    line-height: 1.1;
-    letter-spacing: -0.5px;
+    line-height: 1.12;
+    letter-spacing: -0.4px;
     text-transform: uppercase;
     text-shadow: 0 4px 16px rgba(0,0,0,0.28);
   }
@@ -135,41 +124,41 @@
     color: #FDE047;
   }
   .sub-pills {
-    margin-top: 18px;
+    margin-top: 20px;
     display: flex;
     justify-content: center;
-    gap: 16px;
+    gap: 18px;
   }
   .sub-pill {
     background: #FFFFFF;
     color: #0D2D6B;
-    font-size: 20px;
+    font-size: 21px;
     font-weight: 800;
-    padding: 10px 24px;
+    padding: 11px 26px;
     border-radius: 12px;
     box-shadow: 0 6px 14px rgba(0,0,0,0.16);
   }
   .sub-pill.red {
     background: #FEF3C7;
     color: #9A3412;
-    border: 2px solid #F59E0B;
+    border: 2.5px solid #F59E0B;
   }
 
   /* CONTENT AREA */
   .content {
     flex: 1;
-    padding: 26px 46px 26px;
+    padding: 30px 46px 34px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 18px;
+    gap: 20px;
   }
 
   .section-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 10px 22px;
+    padding: 12px 24px;
     border-radius: 14px;
     color: #FFFFFF;
   }
@@ -180,43 +169,43 @@
     background: linear-gradient(90deg, #1E3A8A 0%, #1D4ED8 100%);
   }
   .section-bar h2 {
-    font-size: 24px;
+    font-size: 25px;
     font-weight: 900;
     text-transform: uppercase;
     letter-spacing: 0.4px;
   }
   .section-bar span {
-    font-size: 17px;
+    font-size: 17.5px;
     font-weight: 700;
     background: rgba(255,255,255,0.2);
-    padding: 5px 16px;
+    padding: 6px 18px;
     border-radius: 999px;
   }
 
   .grid-3 {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+    gap: 22px;
   }
 
   .card {
     background: #FFFFFF;
     border: 2px solid #DBEAFE;
-    border-radius: 20px;
-    padding: 16px 18px 18px;
+    border-radius: 22px;
+    padding: 18px 20px 20px;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
     position: relative;
   }
   .card-tag {
     position: absolute;
-    top: 14px;
-    left: 14px;
-    font-size: 14px;
+    top: 16px;
+    left: 16px;
+    font-size: 14.5px;
     font-weight: 800;
-    padding: 5px 12px;
-    border-radius: 8px;
+    padding: 6px 13px;
+    border-radius: 9px;
     text-transform: uppercase;
     z-index: 2;
   }
@@ -225,14 +214,14 @@
   .card-tag.hot { background: #FEE2E2; color: #B91C1C; border: 1.5px solid #FCA5A5; }
 
   .img-wrap {
-    height: 268px;
+    height: 312px;
     display: flex;
     align-items: center;
     justify-content: center;
     background: radial-gradient(circle at 50% 60%, #EFF6FF 0%, #FFFFFF 75%);
-    border-radius: 14px;
-    margin-bottom: 12px;
-    padding: 12px;
+    border-radius: 16px;
+    margin-bottom: 14px;
+    padding: 14px;
   }
   .img-wrap img {
     max-width: 100%;
@@ -240,24 +229,24 @@
     object-fit: contain;
   }
   .model-name {
-    font-size: 24px;
+    font-size: 26px;
     font-weight: 900;
     color: #0B1220;
     line-height: 1.2;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
   }
   .specs {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 12px;
+    gap: 7px;
+    margin-bottom: 14px;
   }
   .spec-chip {
     background: #F1F5F9;
     color: #1E293B;
-    font-size: 14.5px;
+    font-size: 15px;
     font-weight: 700;
-    padding: 4px 10px;
+    padding: 5px 11px;
     border-radius: 8px;
     border: 1px solid #CBD5E1;
   }
@@ -266,19 +255,19 @@
     background: #FFF1F2;
     border: 2px solid #FECDD3;
     border-radius: 14px;
-    padding: 10px 14px;
+    padding: 12px 16px;
     display: flex;
     align-items: baseline;
     justify-content: space-between;
   }
   .price-main {
-    font-size: 28px;
+    font-size: 30px;
     font-weight: 900;
     color: #DC2626;
     letter-spacing: -0.3px;
   }
   .price-sub {
-    font-size: 14.5px;
+    font-size: 15px;
     font-weight: 800;
     color: #334155;
     text-align: right;
@@ -286,28 +275,28 @@
   .price-sub strong {
     color: #0D2D6B;
     display: block;
-    font-size: 16px;
+    font-size: 17px;
   }
 
   /* PROMO BANNER */
   .promo-box {
     background: linear-gradient(135deg, #991B1B 0%, #DC2626 55%, #B91C1C 100%);
     border: 4px solid #FDE047;
-    border-radius: 22px;
-    padding: 20px 28px 22px;
+    border-radius: 24px;
+    padding: 24px 32px 26px;
     color: #FFFFFF;
-    box-shadow: 0 12px 26px rgba(185, 28, 28, 0.24);
+    box-shadow: 0 14px 28px rgba(185, 28, 28, 0.24);
   }
   .promo-title {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 14px;
+    margin-bottom: 16px;
     border-bottom: 2px dashed rgba(253, 224, 71, 0.55);
-    padding-bottom: 10px;
+    padding-bottom: 12px;
   }
   .promo-title h3 {
-    font-size: 27px;
+    font-size: 29px;
     font-weight: 900;
     color: #FDE047;
     text-transform: uppercase;
@@ -316,32 +305,32 @@
   .promo-title .tag-ex {
     background: #FDE047;
     color: #7F1D1D;
-    font-size: 16px;
+    font-size: 17px;
     font-weight: 900;
-    padding: 6px 16px;
+    padding: 7px 18px;
     border-radius: 999px;
     text-transform: uppercase;
   }
   .promo-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 10px 24px;
+    gap: 13px 26px;
   }
   .promo-item {
     display: flex;
     align-items: center;
     gap: 12px;
-    font-size: 19px;
+    font-size: 19.5px;
     font-weight: 800;
-    line-height: 1.25;
+    line-height: 1.28;
   }
   .promo-num {
-    width: 30px;
-    height: 30px;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
     background: #FDE047;
     color: #7F1D1D;
-    font-size: 16px;
+    font-size: 17px;
     font-weight: 900;
     display: flex;
     align-items: center;
@@ -354,77 +343,35 @@
 
   .trust-strip {
     background: #FFFFFF;
-    border: 2.5px solid #1464F4;
-    border-radius: 16px;
-    padding: 16px 26px;
+    border: 3px solid #1464F4;
+    border-radius: 18px;
+    padding: 20px 28px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    box-shadow: 0 6px 16px rgba(20, 100, 244, 0.08);
+    box-shadow: 0 8px 20px rgba(20, 100, 244, 0.1);
   }
   .trust-strip .ts-main {
-    font-size: 20px;
+    font-size: 23px;
     font-weight: 900;
     color: #0D2D6B;
     text-transform: uppercase;
   }
   .trust-strip .ts-sub {
-    font-size: 16.5px;
+    font-size: 18px;
     font-weight: 700;
     color: #334155;
-    margin-top: 2px;
-  }
-  .trust-strip .ts-badge {
-    background: #1464F4;
-    color: #FFFFFF;
-    font-size: 17px;
-    font-weight: 900;
-    padding: 10px 22px;
-    border-radius: 12px;
-    text-transform: uppercase;
-    flex-shrink: 0;
-  }
-
-  /* FOOTER STRIP */
-  .footer {
-    background: #071633;
-    color: #FFFFFF;
-    padding: 20px 46px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-top: 5px solid #38BDF8;
-  }
-  .footer-left .f1 {
-    font-size: 23px;
-    font-weight: 900;
-    color: #FDE047;
-    text-transform: uppercase;
-  }
-  .footer-left .f2 {
-    font-size: 17px;
-    font-weight: 600;
-    color: #E2E8F0;
     margin-top: 4px;
   }
-  .footer-right {
-    text-align: right;
-    background: rgba(255,255,255,0.1);
-    border: 1.5px solid rgba(255,255,255,0.28);
-    padding: 10px 20px;
-    border-radius: 14px;
-  }
-  .footer-right .f3 {
-    font-size: 15px;
-    font-weight: 700;
-    color: #93C5FD;
-    text-transform: uppercase;
-  }
-  .footer-right .f4 {
-    font-size: 20px;
-    font-weight: 900;
+  .trust-strip .ts-badge {
+    background: linear-gradient(135deg, #0D2D6B 0%, #1464F4 100%);
     color: #FFFFFF;
-    white-space: nowrap;
+    font-size: 19px;
+    font-weight: 900;
+    padding: 13px 26px;
+    border-radius: 14px;
+    text-transform: uppercase;
+    flex-shrink: 0;
   }
 </style>
 </head>
@@ -434,7 +381,7 @@
     <div class="top-bar">
       <div class="brand">
         <div class="brand-logo">
-          <svg width="46" height="46" viewBox="0 0 40 40" fill="none">
+          <svg width="48" height="48" viewBox="0 0 40 40" fill="none">
             <path d="M5 7 L14.5 7 L20 26.5 L25.5 7 L35 7 L23.2 35 L16.8 35 Z" fill="#0D2D6B"/>
             <path d="M12.5 7 L15.5 7 L20 22.5 L24.5 7 L27.5 7 L21.4 28 L18.6 28 Z" fill="#1464F4"/>
           </svg>
@@ -451,7 +398,6 @@
     </div>
 
     <div class="hero-main">
-      <div class="kicker">CHÍNH HÃNG VINFAST · BẢO HÀNH DÀI HẠN · ĐỦ 31 PHIÊN BẢN TẠI SHOWROOM</div>
       <h1 class="headline">XE MÁY ĐIỆN VINFAST CHỈ TỪ <span class="accent">9,6 TRIỆU</span></h1>
       <div class="sub-pills">
         <div class="sub-pill">HỌC SINH KHÔNG CẦN BẰNG LÁI</div>
@@ -557,8 +503,8 @@
         <div class="img-wrap"><img src="../assets/images/feliz-s-red.webp" alt="VinFast FELIZ II"></div>
         <div class="model-name">VinFast FELIZ II (Thuê Pin)</div>
         <div class="specs">
-          <span class="spec-chip">3.000W cực khỏe</span>
-          <span class="spec-chip">Bánh lớn 14 inch</span>
+          <span class="spec-chip">3.000W khỏe</span>
+          <span class="spec-chip">Bánh 14 inch</span>
           <span class="spec-chip">Tới 156 km</span>
         </div>
         <div class="price-box">
@@ -577,10 +523,10 @@
       <div class="promo-grid">
         <div class="promo-item"><span class="promo-num">1</span><span>Tặng ngay <span class="hl">01 BẾP TỪ SUNHOUSE CAO CẤP</span></span></div>
         <div class="promo-item"><span class="promo-num">2</span><span><span class="hl">HỖ TRỢ MẤT XE 50%</span> giá trị (tối đa 20.000.000 đ)</span></div>
-        <div class="promo-item"><span class="promo-num">3</span><span>Thẻ VIP <span class="hl">BẢO DƯỠNG MIỄN PHÍ 3 NĂM</span> (trị giá 1.200.000 đ)</span></div>
+        <div class="promo-item"><span class="promo-num">3</span><span>Thẻ VIP <span class="hl">BẢO DƯỠNG MIỄN PHÍ 3 NĂM</span> (1.200.000 đ)</span></div>
         <div class="promo-item"><span class="promo-num">4</span><span><span class="hl">CỨU HỘ XE MIỄN PHÍ 1 NĂM</span> bán kính 10 km (1.000.000 đ)</span></div>
-        <div class="promo-item"><span class="promo-num">5</span><span>Tặng <span class="hl">01 MŨ BẢO HIỂM</span> chính hãng Quang Vinh + Thảm + Móc khóa</span></div>
-        <div class="promo-item"><span class="promo-num">6</span><span>Tặng thêm <span class="hl">01 GÓI TTTC 6 THÁNG</span> &amp; Đăng ký biển số trọn gói</span></div>
+        <div class="promo-item"><span class="promo-num">5</span><span>Tặng <span class="hl">01 MŨ BẢO HIỂM QV</span> + Thảm để chân + Móc khóa</span></div>
+        <div class="promo-item"><span class="promo-num">6</span><span>Tặng thêm <span class="hl">01 GÓI TTTC 6 THÁNG</span> &amp; Đăng ký trọn gói</span></div>
       </div>
     </section>
 
@@ -592,17 +538,6 @@
       <div class="ts-badge">GIAO XE TẬN NHÀ</div>
     </div>
   </main>
-
-  <footer class="footer">
-    <div class="footer-left">
-      <div class="f1">TRẢ GÓP CHỈ CẦN CCCD — DUYỆT 15 PHÚT NHẬN XE ĐI NGAY</div>
-      <div class="f2">Lật mặt sau để quét mã QR xem trọn 31 phiên bản xe &amp; tự tính trả góp ngay trên điện thoại</div>
-    </div>
-    <div class="footer-right">
-      <div class="f3">Cửa Hàng Trưởng Phụ Trách</div>
-      <div class="f4">Minh Tú · 0329.734.916 - 0886.838.194</div>
-    </div>
-  </footer>
 </div>
 </body>
 </html>
