@@ -1,0 +1,28 @@
+{
+  "name": "VinFast Quang Vinh 7 - Vũ Thư",
+  "short_name": "VinFast QV7",
+  "description": "Showroom Xe Máy Điện VinFast Quang Vinh 7 - Vũ Thư. Tra cứu 31 phiên bản, giá bao tên 3 khu vực, thông số chi tiết & tính trả góp.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#1464F4",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

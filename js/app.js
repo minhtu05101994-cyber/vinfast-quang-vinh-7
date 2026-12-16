@@ -286,6 +286,49 @@
     tbody.querySelectorAll("[data-toggle-compare]").forEach(function (el) {
       el.addEventListener("click", function () { toggleCompare(el.getAttribute("data-toggle-compare")); });
     });
+
+    // Also render crisp Mobile Cards for phone screens <= 768px
+    const mobileWrap = document.getElementById("qvMobileCards");
+    if (mobileWrap) {
+      if (!list.length) {
+        mobileWrap.innerHTML = '<div style="text-align:center;padding:24px;background:#FFFFFF;border-radius:10px;color:#6B7280;">Không tìm thấy mẫu xe khớp bộ lọc.</div>';
+      } else {
+        mobileWrap.innerHTML = list.map(function (v) {
+          const onRoadVal = v[rMeta.onRoadKey];
+          const isCmp = state.compareIds.indexOf(v.id) !== -1;
+          return (
+            '<div class="qv-mcard">' +
+              '<div class="qv-mcard-top">' +
+                '<img class="qv-mcard-img" src="' + escapeHtml(v.images[0].src) + '" alt="' + escapeHtml(v.name) + '" data-open-detail="' + escapeHtml(v.id) + '" loading="lazy">' +
+                '<div>' +
+                  '<div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;">' +
+                    '<span style="font-size:11px;font-weight:800;color:#6B7280;">' + escapeHtml(v.code) + '</span>' +
+                    (v.licenseRequired ? '<span class="qv-tag-a1">Bằng A1</span>' : '<span class="qv-tag-nolicense">Không bằng lái</span>') +
+                  '</div>' +
+                  '<div class="qv-model-link" style="font-size:15.5px;" data-open-detail="' + escapeHtml(v.id) + '">' + escapeHtml(v.name) + '</div>' +
+                  '<div style="font-size:12px;color:#6B7280;margin-top:2px;">' + v.topSpeed + ' km/h · ' + escapeHtml(v.rangeText) + ' · Cốp ' + v.trunkLiters + 'L</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="qv-mcard-prices">' +
+                '<div><span style="color:#6B7280;display:block;font-size:11px;">Giá niêm yết</span><strong>' + formatVnd(v.price) + '</strong></div>' +
+                '<div style="text-align:right;"><span style="color:#6B7280;display:block;font-size:11px;">' + escapeHtml(rMeta.onRoadCol) + '</span><strong style="color:#059669;">' + formatVnd(onRoadVal) + '</strong></div>' +
+              '</div>' +
+              '<div class="qv-mcard-actions">' +
+                '<button type="button" class="vf-btn vf-btn-blue vf-btn-sm" data-open-detail="' + escapeHtml(v.id) + '">Xem Chi Tiết &amp; Thông Số</button>' +
+                '<button type="button" class="vf-btn vf-btn-outline vf-btn-sm" style="' + (isCmp ? "border-color:#059669;color:#059669;background:#ECFDF5;" : "") + '" data-toggle-compare="' + escapeHtml(v.id) + '">' + (isCmp ? "Đã chọn" : "+ So sánh") + '</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join("");
+
+        mobileWrap.querySelectorAll("[data-open-detail]").forEach(function (el) {
+          el.addEventListener("click", function () { openDetailModal(el.getAttribute("data-open-detail")); });
+        });
+        mobileWrap.querySelectorAll("[data-toggle-compare]").forEach(function (el) {
+          el.addEventListener("click", function () { toggleCompare(el.getAttribute("data-toggle-compare")); });
+        });
+      }
+    }
   }
 
   function initTableControls() {
@@ -719,6 +762,56 @@
     });
   }
 
+  /* ================= 9. MOBILE DRAWER & TOUCH SWIPE ================= */
+  function attachHorizontalSwipe(el, onLeft, onRight) {
+    if (!el) return;
+    let startX = 0;
+    let startY = 0;
+    el.addEventListener("touchstart", function (e) {
+      if (!e.touches || !e.touches.length) return;
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+    }, { passive: true });
+    el.addEventListener("touchend", function (e) {
+      if (!e.changedTouches || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - startX;
+      const dy = e.changedTouches[0].clientY - startY;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+        if (dx < 0) onLeft();
+        else onRight();
+      }
+    }, { passive: true });
+  }
+
+  function initMobileExperience() {
+    const menuBtn = document.getElementById("mobileMenuBtn");
+    const drawer = document.getElementById("mobileDrawer");
+    if (menuBtn && drawer) {
+      menuBtn.addEventListener("click", function () { drawer.classList.toggle("open"); });
+      drawer.querySelectorAll("a").forEach(function (a) {
+        a.addEventListener("click", function () { drawer.classList.remove("open"); });
+      });
+    }
+
+    const stageCanvas = document.querySelector(".vf-stage-canvas");
+    attachHorizontalSwipe(stageCanvas, function () {
+      const btn = document.getElementById("stageNextBtn");
+      if (btn) btn.click();
+    }, function () {
+      const btn = document.getElementById("stagePrevBtn");
+      if (btn) btn.click();
+    });
+
+    const heroEl = document.getElementById("top");
+    attachHorizontalSwipe(heroEl, function () {
+      const btn = document.getElementById("heroNextBtn");
+      if (btn) btn.click();
+    }, function () {
+      const btn = document.getElementById("heroPrevBtn");
+      if (btn) btn.click();
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     safeRun("HeroSlider", initHeroSlider);
     safeRun("StageCarousel", initStageControls);
@@ -726,5 +819,6 @@
     safeRun("Calculators", initCalculators);
     safeRun("AiAdvisor", initAiAdvisor);
     safeRun("LeadAndModals", initLeadAndModals);
+    safeRun("MobileExperience", initMobileExperience);
   });
 })();

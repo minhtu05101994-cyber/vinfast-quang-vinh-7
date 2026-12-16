@@ -7,11 +7,17 @@
   <meta name="description" content="Showroom VinFast Quang Vinh 7 - Vũ Thư. Đầy đủ 31 phiên bản xe máy điện VinFast chính hãng từ Phổ thông, Trung cấp đến Cao cấp, bảng giá bao tên 3 khu vực và thông số chi tiết từng dòng xe.">
   <meta property="og:title" content="VinFast Quang Vinh 7 - Vũ Thư | Xe Máy Điện VinFast Chính Hãng">
   <meta property="og:image" content="assets/images/hero-slide-1.jpg">
+  <meta name="theme-color" content="#1464F4">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="VinFast QV7">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261216v3">
+  <link rel="stylesheet" href="css/styles.css?v=20261216v4">
 </head>
 <body>
 
@@ -39,9 +45,26 @@
       <div class="vf-header-right">
         <a href="tel:0329734916" class="vf-phone-link">0329.734.916</a>
         <a href="#showroom-vu-thu" class="vf-btn vf-btn-blue">Đăng ký lái thử</a>
+        <button type="button" id="mobileMenuBtn" class="vf-menu-btn" aria-label="Mở menu điều hướng">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
       </div>
     </div>
   </header>
+
+  <!-- MOBILE SLIDE-DOWN MENU DRAWER -->
+  <nav id="mobileDrawer" class="vf-mobile-drawer" aria-label="Menu di động">
+    <a href="#san-khau-xe">Xe máy điện (3 phân khúc)</a>
+    <a href="#bang-gia-qv7">Bảng giá 31 phiên bản QV7</a>
+    <a href="#uu-dai-qv7">Ưu đãi &amp; Quà tặng Quang Vinh 7</a>
+    <a href="#so-sanh-chi-phi">So sánh Xăng vs Điện</a>
+    <a href="#tinh-tra-gop">Tính trả góp nhanh</a>
+    <a href="#showroom-vu-thu">Showroom, Bản đồ &amp; Lái thử</a>
+  </nav>
 
   <!-- FULL-BLEED CINEMATIC HERO SLIDER (MATCHING VINFASTAUTO.COM) -->
   <section id="top" class="vf-hero-slider" aria-label="Banner nổi bật VinFast Quang Vinh 7">
@@ -235,6 +258,9 @@
           </table>
         </div>
       </div>
+
+      <!-- MOBILE CARD LIST FOR 31 MODELS (SHOWN ON PHONE SCREENS) -->
+      <div id="qvMobileCards" class="qv-mobile-cards"></div>
     </div>
   </section>
 
@@ -528,7 +554,14 @@
     </div>
   </footer>
 
-  <script src="js/vehicles.js?v=20261216v3"></script>
-  <script src="js/app.js?v=20261216v3"></script>
+  <!-- STICKY BOTTOM MOBILE ACTION DOCK -->
+  <div class="vf-mobile-dock" aria-label="Liên hệ nhanh trên điện thoại">
+    <a href="tel:0329734916" class="dock-call">Gọi 0329.734.916</a>
+    <a href="https://zalo.me/0329734916" target="_blank" rel="noopener" class="dock-zalo">Nhắn Zalo</a>
+    <a href="#showroom-vu-thu" class="dock-ride">Đặt Lái Thử</a>
+  </div>
+
+  <script src="js/vehicles.js?v=20261216v4"></script>
+  <script src="js/app.js?v=20261216v4"></script>
 </body>
 </html>
