@@ -4,15 +4,16 @@ window.VINFAST_STORE_CONFIG = {
   companyName: "Công ty TNHH Kinh doanh Dịch vụ Quang Vinh",
   taxCode: "1001012641",
   priceEffective: "Áp dụng: 14/12 - 18/12/2026",
-  address: "Khu Minh Tân, xã Vũ Thư (Thị trấn Vũ Thư cũ), trục Quốc lộ 10",
+  address: "33/2 khu Minh Tân 2, xã Vũ Thư, tỉnh Hưng Yên (Thị trấn Vũ Thư cũ)",
   hotline: "0329.734.916 - 0886.838.194",
   hotlinePrimary: "0329.734.916",
   hotlineSecondary: "0886.838.194",
+  storePhone: "0372.116.288",
   hotlineRaw: "0329734916",
   hotlineSecondaryRaw: "0886838194",
   zaloUrl: "https://zalo.me/0329734916",
   managerName: "Minh Tú",
-  openHours: "07:30 - 20:00 (Thứ 2 - Chủ Nhật)",
+  openHours: "07:00 - 20:30 (Thứ 2 - Chủ Nhật)",
   gifts: [
     "01 Mũ bảo hiểm chính hãng Quang Vinh",
     "01 Bếp từ Sunhouse cao cấp",
@@ -84,7 +85,7 @@ window.VINFAST_STORE_CONFIG = {
           ["Khoảng sáng gầm xe", cfg.clearanceMm + " mm"],
           ["Trọng lượng bản thân", cfg.weightKg + " kg"],
           ["Tải trọng cho phép", cfg.payload || "130 kg"],
-          ["Thể tích cốp xe", cfg.trunkLiters + " lít"]
+          ["Thể tích cốp xe", cfg.trunkNote || (cfg.trunkLiters + " lít")]
         ],
         chassis: [
           ["Hệ thống phanh", cfg.brakes || "Phanh đĩa trước / Phanh cơ tang trống sau"],
@@ -293,9 +294,9 @@ window.VINFAST_STORE_CONFIG = {
         { src: "assets/images/evo-grand-olive.webp", caption: "Thiết kế cốp 35 lít rộng nhất phân khúc xe học sinh" }
       ],
       colors: [
-        { name: "Trắng sữa Đặc Biệt", hex: "#F5F5F4" },
-        { name: "Xanh ô-liu", hex: "#556B2F" },
-        { name: "Đen nhám", hex: "#111827" }
+        { name: "Trắng sữa Đặc Biệt", hex: "#F5F5F4", img: "assets/images/evo-grand-limited.webp" },
+        { name: "Xanh ô-liu", hex: "#556B2F", img: "assets/images/evo-grand-olive.webp" },
+        { name: "Đen nhám", hex: "#111827", img: "assets/images/evo-grand-black.webp" }
       ],
       highlights: [
         "Cốp xe siêu khổng lồ 35 lít (khi dùng 1 pin) đựng trọn balo, 2 mũ bảo hiểm và áo mưa.",
@@ -317,7 +318,11 @@ window.VINFAST_STORE_CONFIG = {
         { src: "assets/images/evo-grand-black.webp", caption: "VinFast EVO GRANDLITE - Dáng xe trường rộng, cốp 35L" },
         { src: "assets/images/evo-grand-olive.webp", caption: "Phanh đĩa trước an toàn, gầm thoáng, chuẩn IP67" }
       ],
-      colors: COLORS_STD,
+      colors: [
+        { name: "Đen nhám", hex: "#111827", img: "assets/images/evo-grand-black.webp" },
+        { name: "Xanh ô-liu", hex: "#556B2F", img: "assets/images/evo-grand-olive.webp" },
+        { name: "Trắng ngọc trai", hex: "#F8FAFC", img: "assets/images/evo-grand-limited.webp" }
+      ],
       highlights: [
         "Mức giá cực tốt chỉ 14.500.000 đ (bao tên tuyến tỉnh 15.500.000 đ) cho mẫu xe cốp 35L.",
         "Động cơ 1.900W chở 2 học sinh leo cầu Tân Đệ nhẹ nhàng, tốc độ an toàn 48 km/h.",
@@ -338,7 +343,11 @@ window.VINFAST_STORE_CONFIG = {
         { src: "assets/images/evo-lite-neo.webp", caption: "VinFast EVO LITE - Bản Xanh ô-liu hỗ trợ đổi pin tiện lợi" },
         { src: "assets/images/evo200-lite.png", caption: "Yên thấp 750 mm cực kỳ tôn dáng và dễ chống chân" }
       ],
-      colors: COLORS_STD,
+      colors: [
+        { name: "Xanh ô-liu", hex: "#556B2F", img: "assets/images/evo-lite-neo.webp" },
+        { name: "Trắng ngọc trai", hex: "#F8FAFC", img: "assets/images/evo200-lite.png" },
+        { name: "Đỏ tươi", hex: "#DC2626", img: "assets/images/evo-max-red.webp" }
+      ],
       highlights: [
         "Yên thấp 750 mm chuẩn vóc dáng học sinh Việt, kiểu dáng Evo cổ điển đẹp bền theo thời gian.",
         "Phương án thuê pin giúp giảm ngay 4.600.000 đ tiền xe ban đầu (bao tên tuyến tỉnh chỉ 14.150.000 đ).",
@@ -359,7 +368,11 @@ window.VINFAST_STORE_CONFIG = {
         { src: "assets/images/evo200-lite.png", caption: "VinFast EVO LITE (Mua Pin) - Quãng đường dài, bền bỉ 8 năm" },
         { src: "assets/images/evo-lite-neo.webp", caption: "Phiên bản màu Xanh ô-liu thời thượng" }
       ],
-      colors: COLORS_STD,
+      colors: [
+        { name: "Trắng ngọc trai", hex: "#F8FAFC", img: "assets/images/evo200-lite.png" },
+        { name: "Xanh ô-liu", hex: "#556B2F", img: "assets/images/evo-lite-neo.webp" },
+        { name: "Đỏ tươi", hex: "#DC2626", img: "assets/images/evo-max-red.webp" }
+      ],
       highlights: [
         "Sở hữu vĩnh viễn khối Pin LFP, sạc 1 lần đi học cả tuần không lo hết điện.",
         "Giới hạn tốc độ an toàn 49 km/h, phanh đĩa trước, đèn Full LED Projector, kháng nước IP67.",
@@ -383,7 +396,12 @@ window.VINFAST_STORE_CONFIG = {
         { src: "assets/images/evo-grand-olive.webp", caption: "Kiểu dáng Evo Grand trường xe, cân đối" },
         { src: "assets/images/tech-pin-lfp.webp", caption: "Pin LFP tháo rời tiện sạc tại nhà hoặc nhà trọ" }
       ],
-      colors: COLORS_STD,
+      colors: [
+        { name: "Đen nhám", hex: "#111827", img: "assets/images/evo-grand-black.webp" },
+        { name: "Xanh ô-liu", hex: "#556B2F", img: "assets/images/evo-grand-olive.webp" },
+        { name: "Đỏ tươi", hex: "#DC2626", img: "assets/images/evo-max-red.webp" },
+        { name: "Trắng ngọc trai", hex: "#F8FAFC", img: "assets/images/evo-grand-limited.webp" }
+      ],
       highlights: [
         "Cốp xe cực đại 35 lít rộng bậc nhất thị trường xe máy điện, để gọn 2 mũ bảo hiểm + túi đồ đi làm.",
         "Hỗ trợ lắp 2 pin LFP đạt quãng đường kỷ lục 262 km/lần sạc, tốc độ 70 km/h chạy QL10 thoải mái.",
@@ -485,24 +503,33 @@ window.VINFAST_STORE_CONFIG = {
     }),
     makeVehicle({
       id: "evo-grand-ii", code: "II.6", name: "VinFast EVO GRAND II",
-      tagline: "Thế hệ Evo Grand II cải tiến - Động cơ 2.500W, cốp 35L, 2 pin",
-      segment: "di-lam", segmentLabel: "II. Có bằng lái A1", badge: "Thế hệ II · 2.500W",
-      licenseRequired: true, pinPlan: "kem-pin", pinPlanLabel: "Mua đứt Pin LFP thế hệ II (hỗ trợ 2 pin)",
+      tagline: "Tiện lợi hơn · Tinh tế hơn — Động cơ 2.250W, Pin LFP 2,4 kWh, cốp 35L đi tới 262 km",
+      segment: "di-lam", segmentLabel: "II. Có bằng lái A1", badge: "Thế hệ II · 2.250W",
+      licenseRequired: true, pinPlan: "kem-pin", pinPlanLabel: "Mua đứt kèm Pin LFP 2,4 kWh (nâng cấp tối đa 2 pin)",
       price: 22900000, feeTinh: 1200000, feeHP: 1500000, feeHN: 2650000,
-      rangeKm: 262, rangeText: "156 - 262 km", topSpeed: 70, ratedPowerW: 1500, maxPowerW: 2500, trunkLiters: 35,
-      weightKg: 95, seatHeightMm: 770, clearanceMm: 135, dimensionsMm: "1.856 x 683 x 1.133",
-      chargeTime: "~5 - 6 giờ", batterySpec: "Pin LFP thế hệ II (hỗ trợ 2 pin song song)",
+      rangeKm: 262, rangeText: "134 km (1 pin) / ~262 km (2 pin)", topSpeed: 70, ratedPowerW: 1500, maxPowerW: 2250, trunkLiters: 35,
+      trunkNote: "35L (16L khi lắp thêm pin phụ)",
+      weightKg: 95, seatHeightMm: 770, clearanceMm: 133, dimensionsMm: "1.856 x 675 x 1.133",
+      chargeTime: "~5 - 6 giờ", batterySpec: "01 Pin LFP 2,4 kWh cố định dưới sàn + tùy chọn 01 pin phụ tháo rời",
+      smartTech: "Ứng dụng E-Scooter tìm xe từ xa, định vị GPS, lịch sử hành trình & vùng an toàn",
+      warranty: "Bảo hành xe 6 năm - Pin 8 năm (không giới hạn km) + Thẻ VIP bảo dưỡng 3 năm QV7",
       images: [
-        { src: "assets/images/evo-max-red.webp", caption: "VinFast EVO GRAND II - Phối màu Đỏ sang trọng năng động" },
-        { src: "assets/images/evo-grand-black.webp", caption: "Động cơ 2.500W khỏe khoắn, cốp 35 lít rộng rãi" }
+        { src: "assets/images/evo-max-red.webp", caption: "VinFast EVO GRAND II - Màu Đỏ tươi chính hãng" },
+        { src: "assets/images/evo-grand-olive.webp", caption: "VinFast EVO GRAND II - Màu Xanh Rêu thanh lịch" },
+        { src: "assets/images/evo-grand-limited.webp", caption: "VinFast EVO GRAND II - Màu Trắng Ngọc Trai" }
       ],
-      colors: COLORS_STD,
+      colors: [
+        { name: "Đỏ tươi", hex: "#DC2626", img: "assets/images/evo-max-red.webp" },
+        { name: "Xanh Rêu", hex: "#556B2F", img: "assets/images/evo-grand-olive.webp" },
+        { name: "Trắng Ngọc Trai", hex: "#F5F5F4", img: "assets/images/evo-grand-limited.webp" }
+      ],
       highlights: [
-        "Nâng cấp công suất tối đa 2.500W cho khả năng tăng tốc mượt và khỏe hơn bản Evo Grand tiêu chuẩn.",
-        "Hỗ trợ 2 pin LFP đi đường dài thoải mái, cốp siêu rộng 35 lít, chống nước IP67.",
-        "Giá bao tên tuyến tỉnh 24.100.000 đ — tối ưu cho người đi làm xa hằng ngày."
+        "Động cơ In-hub 2.250W, 2 chế độ lái Eco/Sport đạt 70 km/h (gia tốc 0-40 km/h dưới 16 giây).",
+        "Hệ thống pin LFP 2,4 kWh linh hoạt nâng cấp lên 2 pin đạt ~262 km/lần sạc (30 km/h).",
+        "Khoang cốp rộng 35 lít (16 lít khi lắp pin phụ), chuẩn chống nước IP67 ngập sâu 0,5 m.",
+        "Bảo hành chính hãng xe 6 năm, pin 8 năm không giới hạn số km · Bao tên Vũ Thư: 24.100.000 đ."
       ],
-      fitFor: "Người đi làm cần động cơ khỏe hơn bản Evo Grand thường và yêu cầu cốp rộng 35L."
+      fitFor: "Người đi làm hằng ngày yêu thích thiết kế tinh tế, pin LFP bền bỉ và cốp lớn 35L."
     }),
     makeVehicle({
       id: "evo-premia", code: "II.7", name: "VinFast EVO PREMIA",
@@ -543,8 +570,8 @@ window.VINFAST_STORE_CONFIG = {
         { src: "assets/images/evo-grand-olive.webp", caption: "Hoàn thiện chi tiết bản Giới Hạn tinh xảo" }
       ],
       colors: [
-        { name: "Trắng sữa Limited", hex: "#F5F5F4" },
-        { name: "Xanh ô-liu", hex: "#556B2F" }
+        { name: "Trắng sữa Limited", hex: "#F5F5F4", img: "assets/images/evo-grand-limited.webp" },
+        { name: "Xanh ô-liu", hex: "#556B2F", img: "assets/images/evo-grand-olive.webp" }
       ],
       highlights: [
         "Phiên bản sản xuất giới hạn với phối màu Trắng Sữa thời thượng và bộ tem nhận diện độc quyền.",
@@ -567,7 +594,11 @@ window.VINFAST_STORE_CONFIG = {
         { src: "assets/images/evo200-yellow.png", caption: "Tùy chọn màu Vàng trẻ trung nổi bật" },
         { src: "assets/images/evo-max-red.webp", caption: "Tùy chọn màu Đỏ tươi thu hút" }
       ],
-      colors: COLORS_STD,
+      colors: [
+        { name: "Trắng ngọc trai", hex: "#F8FAFC", img: "assets/images/evo200-main.png" },
+        { name: "Vàng năng động", hex: "#EAB308", img: "assets/images/evo200-yellow.png" },
+        { name: "Đỏ tươi", hex: "#DC2626", img: "assets/images/evo-max-red.webp" }
+      ],
       highlights: [
         "Dòng xe bán chạy nhất của VinFast nhờ độ bền cao, yên thấp 750 mm dễ lái và quãng đường tới 203 km.",
         "Mua đứt pin 1 lần không mất phí thuê bao tháng — bao tên tuyến tỉnh chỉ 22.250.000 đ.",
@@ -588,7 +619,11 @@ window.VINFAST_STORE_CONFIG = {
         { src: "assets/images/evo200-yellow.png", caption: "VinFast EVO (Thuê Pin) - Giá chỉ 15,8 triệu cực dễ tiếp cận" },
         { src: "assets/images/evo200-main.png", caption: "Tốc độ 70 km/h, chuẩn chống nước IP67" }
       ],
-      colors: COLORS_STD,
+      colors: [
+        { name: "Vàng năng động", hex: "#EAB308", img: "assets/images/evo200-yellow.png" },
+        { name: "Trắng ngọc trai", hex: "#F8FAFC", img: "assets/images/evo200-main.png" },
+        { name: "Đỏ tươi", hex: "#DC2626", img: "assets/images/evo-max-red.webp" }
+      ],
       highlights: [
         "Tiết kiệm ngay 5.300.000 đ chi phí đầu vào so với bản mua pin — bao tên tuyến tỉnh chỉ 16.950.000 đ.",
         "Trả góp trước 20% chỉ ~3,4 triệu đồng là có ngay xe 70 km/h đi làm ở các khu công nghiệp.",
@@ -609,7 +644,12 @@ window.VINFAST_STORE_CONFIG = {
         { src: "assets/images/feliz-s-red.webp", caption: "VinFast FELIZ II - Đỏ thể thao, động cơ 3.000W mạnh mẽ" },
         { src: "assets/images/feliz-ii-red2.webp", caption: "Tương thích hệ thống trạm đổi pin nhanh V-Green" }
       ],
-      colors: COLORS_STD,
+      colors: [
+        { name: "Đỏ thể thao", hex: "#DC2626", img: "assets/images/feliz-s-red.webp" },
+        { name: "Đỏ đô", hex: "#991B1B", img: "assets/images/feliz-ii-red2.webp" },
+        { name: "Xám titan", hex: "#64748B", img: "assets/images/feliz-neo-gray.png" },
+        { name: "Đen nhám", hex: "#111827", img: "assets/images/feliz-2025-black.webp" }
+      ],
       highlights: [
         "Kết hợp linh hoạt giữa sạc pin tại nhà và đổi pin siêu tốc dưới 2 phút tại trạm V-Green.",
         "Động cơ BLDC In-hub tối đa 3.000W cực kỳ mạnh mẽ khi chở 2 người và leo dốc.",
@@ -630,7 +670,11 @@ window.VINFAST_STORE_CONFIG = {
         { src: "assets/images/feliz-ii-red2.webp", caption: "VinFast FELIZ II (Thuê Pin) - Bao tên tỉnh chỉ 20,3 triệu" },
         { src: "assets/images/feliz-s-red.webp", caption: "Bánh lớn 14 inch, động cơ 3.000W, kháng nước IP67" }
       ],
-      colors: COLORS_STD,
+      colors: [
+        { name: "Đỏ đô", hex: "#991B1B", img: "assets/images/feliz-ii-red2.webp" },
+        { name: "Đỏ thể thao", hex: "#DC2626", img: "assets/images/feliz-s-red.webp" },
+        { name: "Xám titan", hex: "#64748B", img: "assets/images/feliz-neo-gray.png" }
+      ],
       highlights: [
         "Giảm ngay 5.700.000 đ chi phí ban đầu so với mua pin — bao tên tuyến tỉnh chỉ 20.300.000 đ.",
         "Hết pin chỉ mất 2 phút đổi pin đầy tại trạm V-Green, chạy liên tục cả ngày không gián đoạn.",
@@ -656,10 +700,8 @@ window.VINFAST_STORE_CONFIG = {
         { src: "assets/images/tech-motor.webp", caption: "Động cơ 5.200W bứt tốc 0-50 km/h trong chưa đầy 6 giây" }
       ],
       colors: [
-        { name: "Xám xi măng", hex: "#64748B" },
-        { name: "Đen nhám", hex: "#111827" },
-        { name: "Trắng ngọc trai", hex: "#F8FAFC" },
-        { name: "Đỏ thể thao", hex: "#DC2626" }
+        { name: "Xám xi măng", hex: "#64748B", img: "assets/images/kinet-gray1.webp" },
+        { name: "Xám titan", hex: "#475569", img: "assets/images/kinet-gray2.webp" }
       ],
       highlights: [
         "Thiết kế thể thao, cá tính, dễ nhận diện — rất được lòng giới trẻ và phái mạnh (chuẩn bảng tư vấn QV7).",
@@ -712,10 +754,9 @@ window.VINFAST_STORE_CONFIG = {
         { src: "assets/images/kyo-real1.webp", caption: "Hình ảnh thực tế VinFast KYO lăn bánh ngoài trời" }
       ],
       colors: [
-        { name: "Xanh ô-liu", hex: "#556B2F" },
-        { name: "Nâu cà phê", hex: "#78350F" },
-        { name: "Trắng ngọc trai", hex: "#F8FAFC" },
-        { name: "Đen nhám", hex: "#111827" }
+        { name: "Xanh ô-liu", hex: "#556B2F", img: "assets/images/kyo-olive.webp" },
+        { name: "Nâu cà phê", hex: "#78350F", img: "assets/images/kyo-brown.webp" },
+        { name: "Trắng ngọc trai", hex: "#F8FAFC", img: "assets/images/kyo-real1.webp" }
       ],
       highlights: [
         "Phong cách thời trang, nhẹ nhàng và tinh tế — cực kỳ hợp nữ giới và người trẻ thành thị (chuẩn QV7).",
