@@ -425,7 +425,7 @@
           '<div style="background:#ECFDF5;border-left:4px solid #059669;padding:10px 13px;border-radius:4px;font-size:13px;color:#065F46;margin-bottom:14px;"><strong>Phù hợp nhất cho:</strong> ' + escapeHtml(v.fitFor) + '</div>' +
           '<div class="detail-cta-grid">' +
             '<button type="button" class="vf-btn vf-btn-blue" id="detailBookRideBtn">Đặt Lịch Lái Thử Xe Này</button>' +
-            '<a href="' + escapeHtml(STORE.zaloUrl) + '" target="_blank" rel="noopener" class="vf-btn vf-btn-zalo">Nhắn Zalo ' + escapeHtml(STORE.hotline) + '</a>' +
+            '<a href="' + escapeHtml(STORE.zaloUrl) + '" target="_blank" rel="noopener" class="vf-btn vf-btn-zalo">Zalo Minh Tú: ' + escapeHtml(STORE.hotlinePrimary || "0329.734.916") + '</a>' +
             '<button type="button" class="vf-btn vf-btn-outline" id="detailCalcInstallmentBtn">Tính Trả Góp Mẫu Này</button>' +
             '<button type="button" class="vf-btn vf-btn-outline" id="detailCompareBtn">' + (isCmp ? "Đã thêm vào So sánh" : "+ Thêm vào So sánh") + '</button>' +
           '</div>' +
