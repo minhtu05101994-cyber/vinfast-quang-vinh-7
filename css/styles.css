@@ -950,7 +950,7 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
 }
 .vf-tall-card {
   position: relative;
-  height: 430px;
+  height: 455px;
   border-radius: 10px;
   overflow: hidden;
   background-size: cover;
@@ -959,10 +959,13 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
   align-items: flex-end;
   box-shadow: 0 12px 30px rgba(15, 23, 42, 0.1);
 }
+.vf-tall-card.vf-card-showroom { background-position: center 46%; }
+.vf-tall-card.vf-card-service { background-position: center 34%; }
+.vf-tall-card.vf-card-handover { background-position: center 20%; }
 .vf-tall-overlay {
   width: 100%;
-  padding: 70px 24px 24px;
-  background: linear-gradient(180deg, rgba(11, 22, 44, 0) 0%, rgba(11, 22, 44, 0.72) 48%, rgba(11, 22, 44, 0.94) 100%);
+  padding: 58px 24px 22px;
+  background: linear-gradient(180deg, rgba(11, 22, 44, 0) 0%, rgba(11, 22, 44, 0.56) 46%, rgba(11, 22, 44, 0.90) 100%);
   color: #FFFFFF;
 }
 .vf-tall-badge {
@@ -1033,7 +1036,7 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
   height: 460px;
   box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
 }
-.vf-eco-photo img { width: 100%; height: 100%; object-fit: cover; }
+.vf-eco-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 55%; }
 
 .vf-tools-wrap { margin-top: 72px; }
 .vf-tools-grid {
@@ -1323,8 +1326,8 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
 
   .qv-product-grid { grid-template-columns: 1fr; }
   .vf-tools-grid { grid-template-columns: repeat(2, 1fr); }
-  .vf-tall-card { height: 320px; }
-  .vf-eco-photo { height: 280px; }
+  .vf-tall-card { height: 390px; }
+  .vf-eco-photo { height: 300px; }
   .region-bar { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); }
   .region-btn { padding: 7px 6px; font-size: 12px; text-align: center; }
   .table-toolbar { grid-template-columns: 1fr; gap: 8px; }
