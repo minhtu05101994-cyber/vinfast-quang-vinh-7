@@ -233,7 +233,7 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
   transition: all 0.16s ease;
 }
 .vf-mega-item:hover { border-color: var(--vf-blue); background: #FFFFFF; box-shadow: 0 8px 20px rgba(20, 100, 244, 0.08); }
-.vf-mega-item img { height: 96px; width: 100%; object-fit: contain; margin: 0 auto 10px; }
+.vf-mega-item img { height: 96px; width: 100%; object-fit: contain; margin: 0 auto 10px; mix-blend-mode: multiply; }
 .vf-mega-item strong { display: block; font-size: 14px; font-weight: 700; color: var(--ink-900); }
 .vf-mega-item span { display: block; font-size: 12.5px; font-weight: 600; color: var(--vf-blue); margin-top: 2px; white-space: nowrap; }
 
@@ -860,7 +860,7 @@ button, input, select, textarea { font-family: inherit; font-size: inherit; }
   margin-bottom: 14px;
   cursor: pointer;
 }
-.qv-card-img-wrap img { max-height: 100%; max-width: 100%; object-fit: contain; }
+.qv-card-img-wrap img { max-height: 100%; max-width: 100%; object-fit: contain; mix-blend-mode: multiply; }
 .qv-card-title {
   font-size: 16.5px;
   font-weight: 700;
