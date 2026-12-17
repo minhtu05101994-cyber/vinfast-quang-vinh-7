@@ -1,4 +1,4 @@
-/* VinFast Quang Vinh 7 - Official Flagship Showcase Logic V3.0 */
+/* VinFast Quang Vinh 7 - Official VinFast Interactive Logic V4.0 */
 (function () {
   "use strict";
 
@@ -12,47 +12,48 @@
     hn:   { label: "Hà Nội",              feeCol: "Phí ĐK Hà Nội",     onRoadCol: "Giá Bao Tên Hà Nội",     feeKey: "feeHN",   onRoadKey: "onRoadHN" }
   };
 
-  /* Grouping all 31 official Quang Vinh 7 models into the exact 3 VinFast Official Showcase Tiers */
   const STAGE_TIERS = {
     "cao-cap": [
-      { label: "KLARA NEO", ids: ["klara-neo"] },
-      { label: "KYO",       ids: ["kyo-kem-pin", "kyo-thue-pin"] },
-      { label: "VIPER",     ids: ["viper-kem-pin", "viper-thue-pin"] },
-      { label: "KINET",     ids: ["kinet-kem-pin", "kinet-thue-pin"] },
+      { label: "RASAD",     ids: ["rasad-2pin"] },
       { label: "SADIE",     ids: ["sadie-2pin"] },
-      { label: "RASAD",     ids: ["rasad-2pin"] }
+      { label: "VIPER",     ids: ["viper-thue-pin", "viper-kem-pin"] },
+      { label: "KINET",     ids: ["kinet-thue-pin", "kinet-kem-pin"] },
+      { label: "KLARA NEO", ids: ["klara-neo"] }
     ],
     "trung-cap": [
-      { label: "EVO",                ids: ["evo-kem-pin", "evo-thue-pin"] },
-      { label: "EVO GRAND",          ids: ["evo-grand", "evo-grand-db"] },
-      { label: "EVO GRAND II",       ids: ["evo-grand-ii"] },
-      { label: "EVO PREMIA",         ids: ["evo-premia", "evo-premia-limited"] },
-      { label: "FELIZ 2025",         ids: ["feliz-2025"] },
-      { label: "FELIZ 2027",         ids: ["feliz-2027"] },
-      { label: "FELIZ II",           ids: ["feliz-ii-kem-pin", "feliz-ii-thue-pin"] }
+      { label: "EVO GRAND II", ids: ["evo-grand-ii"] },
+      { label: "EVO GRAND",    ids: ["evo-grand", "evo-grand-db"] },
+      { label: "EVO PREMIA",   ids: ["evo-premia", "evo-premia-limited"] },
+      { label: "EVO",          ids: ["evo-thue-pin", "evo-kem-pin"] },
+      { label: "KYO",          ids: ["kyo-thue-pin", "kyo-kem-pin"] },
+      { label: "FELIZ 2027",   ids: ["feliz-2027"] },
+      { label: "FELIZ II",     ids: ["feliz-ii-thue-pin", "feliz-ii-kem-pin"] },
+      { label: "FELIZ 2025",   ids: ["feliz-2025"] }
     ],
     "pho-thong": [
-      { label: "AMIO BÀN ĐẠP",       ids: ["amio-ban-dap"] },
-      { label: "AMIOS",              ids: ["amios"] },
-      { label: "AMIOS2",             ids: ["amios2"] },
-      { label: "ZGOO",               ids: ["zgoo"] },
-      { label: "FLAZZ",              ids: ["flazz"] },
-      { label: "FLAZZ MAX",          ids: ["flazz-max-mua-pin", "flazz-max-thue-pin"] },
-      { label: "EVO GRAND LITE",     ids: ["evo-grandlite", "evo-grandlite-db"] },
-      { label: "EVO LITE",           ids: ["evo-lite-mua-pin", "evo-lite-thue-pin"] }
+      { label: "EVO GRAND LITE", ids: ["evo-grandlite", "evo-grandlite-db"] },
+      { label: "EVO LITE",       ids: ["evo-lite-thue-pin", "evo-lite-mua-pin"] },
+      { label: "FLAZZ MAX",      ids: ["flazz-max-thue-pin", "flazz-max-mua-pin"] },
+      { label: "FLAZZ",          ids: ["flazz"] },
+      { label: "ZGOO",           ids: ["zgoo"] },
+      { label: "AMIOS2",         ids: ["amios2"] },
+      { label: "AMIOS",          ids: ["amios"] },
+      { label: "AMIO BÀN ĐẠP",   ids: ["amio-ban-dap"] }
     ]
   };
 
   const state = {
     heroSlide: 0,
-    tier: "pho-thong",
-    groupIndex: 6, // Start on EVO GRAND LITE (just like Anh Tu's VinFast screenshot!)
+    tier: "trung-cap",
+    groupIndex: 0,
     variantIndex: 0,
+    stageColorIndex: 0,
+    megaTier: "cao-cap",
     region: "tinh",
+    catalogSeg: "all",
     search: "",
-    license: "all",
-    pinPlan: "all",
     sort: "default",
+    viewMode: "grid",
     compareIds: [],
     selectedColorIndex: 0
   };
@@ -62,11 +63,11 @@
   }
 
   function formatVnd(amount) {
-    return new Intl.NumberFormat("vi-VN").format(Math.round(amount || 0)) + " đ";
+    return new Intl.NumberFormat("vi-VN").format(Math.round(amount || 0)) + "\u00A0đ";
   }
 
   function formatMillion(amount) {
-    const m = (amount / 1000000);
+    const m = amount / 1000000;
     return (Number.isInteger(m) ? String(m) : m.toFixed(1).replace(".", ",")) + " triệu đồng";
   }
 
@@ -80,7 +81,78 @@
     return VEHICLES.find(function (v) { return v.id === id; }) || null;
   }
 
-  /* ================= 1. HERO FULL-BLEED SLIDER ================= */
+  /* ================= 1. MEGA MENU ("XE MÁY ĐIỆN") ================= */
+  function renderMegaGrid() {
+    const grid = document.getElementById("megaMenuGrid");
+    if (!grid) return;
+    const groups = STAGE_TIERS[state.megaTier] || STAGE_TIERS["cao-cap"];
+    document.querySelectorAll(".vf-mega-tab").forEach(function (t) {
+      t.classList.toggle("active", t.getAttribute("data-mega-tier") === state.megaTier);
+    });
+    grid.innerHTML = groups.map(function (g) {
+      const v = getVehicleById(g.ids[0]);
+      if (!v) return "";
+      return (
+        '<div class="vf-mega-item" data-mega-open="' + escapeHtml(v.id) + '">' +
+          '<img src="' + escapeHtml(v.images[0].src) + '" alt="' + escapeHtml(v.name) + '">' +
+          '<strong>' + escapeHtml(g.label) + '</strong>' +
+          '<span>Từ ' + formatVnd(v.price) + '</span>' +
+        '</div>'
+      );
+    }).join("");
+
+    grid.querySelectorAll("[data-mega-open]").forEach(function (el) {
+      el.addEventListener("click", function () {
+        closeMegaMenu();
+        openDetailModal(el.getAttribute("data-mega-open"));
+      });
+    });
+  }
+
+  function closeMegaMenu() {
+    const menu = document.getElementById("vfMegaMenu");
+    const trig = document.getElementById("megaMenuTrigger");
+    if (menu) { menu.classList.remove("open"); menu.setAttribute("aria-hidden", "true"); }
+    if (trig) { trig.classList.remove("open"); trig.setAttribute("aria-expanded", "false"); }
+  }
+
+  function initMegaMenu() {
+    const menu = document.getElementById("vfMegaMenu");
+    const trig = document.getElementById("megaMenuTrigger");
+    if (!menu || !trig) return;
+
+    renderMegaGrid();
+    trig.addEventListener("click", function (e) {
+      e.stopPropagation();
+      const willOpen = !menu.classList.contains("open");
+      if (willOpen) {
+        menu.classList.add("open");
+        menu.setAttribute("aria-hidden", "false");
+        trig.classList.add("open");
+        trig.setAttribute("aria-expanded", "true");
+      } else {
+        closeMegaMenu();
+      }
+    });
+
+    document.querySelectorAll(".vf-mega-tab").forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        state.megaTier = tab.getAttribute("data-mega-tier");
+        renderMegaGrid();
+      });
+    });
+
+    menu.querySelectorAll("a").forEach(function (a) {
+      a.addEventListener("click", closeMegaMenu);
+    });
+
+    document.addEventListener("click", function (e) {
+      const header = document.getElementById("vfHeader");
+      if (header && !header.contains(e.target)) closeMegaMenu();
+    });
+  }
+
+  /* ================= 2. HERO FULL-BLEED SLIDER ================= */
   function initHeroSlider() {
     const slides = document.querySelectorAll(".vf-slide");
     const dots = document.querySelectorAll("[data-slide-dot]");
@@ -104,30 +176,32 @@
       btn.addEventListener("click", function () { openDetailModal(btn.getAttribute("data-hero-open")); });
     });
 
-    setInterval(function () { showSlide(state.heroSlide + 1); }, 7000);
+    setInterval(function () { showSlide(state.heroSlide + 1); }, 7500);
   }
 
-  /* ================= 2. SIGNATURE VINFAST 3-TIER STAGE CAROUSEL ================= */
+  /* ================= 3. OFFICIAL VINFAST VEHICLE STAGE ================= */
   function getActiveStageVehicle() {
-    const groups = STAGE_TIERS[state.tier] || STAGE_TIERS["pho-thong"];
+    const groups = STAGE_TIERS[state.tier] || STAGE_TIERS["trung-cap"];
     const g = groups[state.groupIndex] || groups[0];
     const id = g.ids[state.variantIndex] || g.ids[0];
     return getVehicleById(id) || VEHICLES[0];
   }
 
   function renderStage() {
-    const groups = STAGE_TIERS[state.tier] || STAGE_TIERS["pho-thong"];
+    const groups = STAGE_TIERS[state.tier] || STAGE_TIERS["trung-cap"];
     if (state.groupIndex >= groups.length) state.groupIndex = 0;
     const activeGroup = groups[state.groupIndex];
     if (state.variantIndex >= activeGroup.ids.length) state.variantIndex = 0;
     const v = getVehicleById(activeGroup.ids[state.variantIndex]) || VEHICLES[0];
 
-    // 1. Tier tabs active state
+    const colors = Array.isArray(v.colors) && v.colors.length ? v.colors : [{ name: "Mặc định", hex: "#111827" }];
+    if (state.stageColorIndex >= colors.length) state.stageColorIndex = 0;
+    const activeColor = colors[state.stageColorIndex];
+
     document.querySelectorAll(".vf-tier-btn").forEach(function (btn) {
       btn.classList.toggle("active", btn.getAttribute("data-tier") === state.tier);
     });
 
-    // 2. Horizontal model name ribbon
     const ribbon = document.getElementById("modelRibbon");
     if (ribbon) {
       ribbon.innerHTML = groups.map(function (g, idx) {
@@ -137,42 +211,59 @@
         btn.addEventListener("click", function () {
           state.groupIndex = Number(btn.getAttribute("data-group-idx"));
           state.variantIndex = 0;
+          state.stageColorIndex = 0;
           renderStage();
         });
       });
     }
 
-    // 3. Variant pills (if > 1 pin/edition option)
+    const colorBar = document.getElementById("stageColorBar");
+    if (colorBar) {
+      colorBar.innerHTML = colors.map(function (c, idx) {
+        const active = idx === state.stageColorIndex;
+        return '<button type="button" class="vf-swatch-pill ' + (active ? "active" : "") + '" aria-pressed="' + (active ? "true" : "false") + '" data-stage-color="' + idx + '" title="' + escapeHtml(c.name) + '">' +
+          '<span class="dot" style="background:' + escapeHtml(c.hex) + ';"></span>' +
+          '<span class="lbl">' + escapeHtml(c.name) + '</span>' +
+        '</button>';
+      }).join("");
+      colorBar.querySelectorAll("[data-stage-color]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          state.stageColorIndex = Number(btn.getAttribute("data-stage-color"));
+          renderStage();
+        });
+      });
+    }
+
     const varBar = document.getElementById("variantBar");
     if (varBar) {
       if (activeGroup.ids.length > 1) {
         varBar.innerHTML = activeGroup.ids.map(function (vid, idx) {
           const item = getVehicleById(vid);
           if (!item) return "";
-          const shortName = item.name.replace("VinFast ", "");
-          return '<button type="button" class="vf-variant-pill ' + (idx === state.variantIndex ? "active" : "") + '" data-var-idx="' + idx + '">' + escapeHtml(shortName) + ' — ' + formatVnd(item.price) + '</button>';
+          const label = item.pinPlan === "thue-pin" ? "Thuê Pin" : (item.name.indexOf("DB") !== -1 ? "Bản Đặc Biệt" : "Mua Kèm Pin");
+          return '<button type="button" class="vf-variant-pill ' + (idx === state.variantIndex ? "active" : "") + '" data-var-idx="' + idx + '">' + escapeHtml(label) + ' · ' + formatVnd(item.price) + '</button>';
         }).join("");
         varBar.querySelectorAll("[data-var-idx]").forEach(function (btn) {
           btn.addEventListener("click", function () {
             state.variantIndex = Number(btn.getAttribute("data-var-idx"));
+            state.stageColorIndex = 0;
             renderStage();
           });
         });
       } else {
-        varBar.innerHTML = '<span style="font-size:12.5px;color:#6B7280;font-weight:500;">' + escapeHtml(v.tagline) + '</span>';
+        varBar.innerHTML = "";
       }
     }
 
-    // 4. Centerpiece scooter image & bottom minimalist spec bar
     const imgEl = document.getElementById("stageMainImg");
     if (imgEl) {
-      imgEl.src = v.images[0].src;
-      imgEl.alt = v.name;
+      imgEl.src = (activeColor && activeColor.img) ? activeColor.img : v.images[0].src;
+      imgEl.alt = v.name + (activeColor ? " - " + activeColor.name : "");
     }
     document.getElementById("stageSpeedNum").textContent = String(v.topSpeed);
     document.getElementById("stageRangeNum").textContent = String(v.rangeKm);
-    document.getElementById("stageRangeSub").textContent = "Quãng đường 1 lần sạc (" + v.rangeText + ")";
-    document.getElementById("stageTrunkNum").textContent = String(v.trunkLiters);
+    document.getElementById("stageRangeSub").textContent = "Quãng đường (" + v.rangeText + ")";
+    document.getElementById("stagePowerNum").textContent = new Intl.NumberFormat("vi-VN").format(v.maxPowerW);
     document.getElementById("stagePriceListed").textContent = "Giá niêm yết " + formatMillion(v.price);
     document.getElementById("stagePriceOnRoad").textContent = v.feeTinh > 0
       ? ("Bao tên tuyến tỉnh Vũ Thư: " + formatVnd(v.onRoadTinh))
@@ -185,6 +276,7 @@
         state.tier = btn.getAttribute("data-tier");
         state.groupIndex = 0;
         state.variantIndex = 0;
+        state.stageColorIndex = 0;
         renderStage();
       });
     });
@@ -196,6 +288,7 @@
         const groups = STAGE_TIERS[state.tier];
         state.groupIndex = (state.groupIndex - 1 + groups.length) % groups.length;
         state.variantIndex = 0;
+        state.stageColorIndex = 0;
         renderStage();
       });
     }
@@ -204,35 +297,29 @@
         const groups = STAGE_TIERS[state.tier];
         state.groupIndex = (state.groupIndex + 1) % groups.length;
         state.variantIndex = 0;
+        state.stageColorIndex = 0;
         renderStage();
       });
     }
 
     const detailBtn = document.getElementById("stageDetailBtn");
     const mainImg = document.getElementById("stageMainImg");
-    if (detailBtn) detailBtn.addEventListener("click", function () { openDetailModal(getActiveStageVehicle().id); });
-    if (mainImg) mainImg.addEventListener("click", function () { openDetailModal(getActiveStageVehicle().id); });
+    if (detailBtn) detailBtn.addEventListener("click", function () { openDetailModal(getActiveStageVehicle().id, state.stageColorIndex); });
+    if (mainImg) mainImg.addEventListener("click", function () { openDetailModal(getActiveStageVehicle().id, state.stageColorIndex); });
 
     renderStage();
   }
 
-  /* ================= 3. FULL 31-MODEL OFFICIAL TABLE ================= */
-  function renderPriceTable() {
-    const tbody = document.getElementById("qvTableBody");
-    if (!tbody) return;
-    const rMeta = REGION_META[state.region] || REGION_META.tinh;
-    document.getElementById("thFeeLabel").textContent = rMeta.feeCol;
-    document.getElementById("thOnRoadLabel").textContent = rMeta.onRoadCol;
-
+  /* ================= 4. CATALOG GRID + 31-ROW TABLE ================= */
+  function getFilteredVehicles() {
     const q = state.search.trim().toLowerCase();
     let list = VEHICLES.filter(function (v) {
-      if (state.license === "no" && v.licenseRequired) return false;
-      if (state.license === "yes" && !v.licenseRequired) return false;
-      if (state.pinPlan !== "all") {
-        if (state.pinPlan === "doi-pin") {
-          const hay = (v.pinPlanLabel + " " + v.batterySpec + " " + v.chargeTime).toLowerCase();
-          if (hay.indexOf("đổi pin") === -1 && hay.indexOf("v-green") === -1) return false;
-        } else if (v.pinPlan !== state.pinPlan) return false;
+      if (state.catalogSeg === "no-license" && v.licenseRequired) return false;
+      if (state.catalogSeg === "a1" && !v.licenseRequired) return false;
+      if (state.catalogSeg === "thue-pin" && v.pinPlan !== "thue-pin") return false;
+      if (state.catalogSeg === "doi-pin") {
+        const hay = (v.pinPlanLabel + " " + v.batterySpec + " " + v.chargeTime).toLowerCase();
+        if (hay.indexOf("đổi pin") === -1 && hay.indexOf("v-green") === -1) return false;
       }
       if (q) {
         const hay = (v.code + " " + v.name + " " + v.tagline + " " + v.pinPlanLabel).toLowerCase();
@@ -244,117 +331,133 @@
     if (state.sort === "price-asc") list = list.slice().sort(function (a, b) { return a.price - b.price; });
     else if (state.sort === "price-desc") list = list.slice().sort(function (a, b) { return b.price - a.price; });
     else if (state.sort === "speed-desc") list = list.slice().sort(function (a, b) { return b.topSpeed - a.topSpeed; });
+    return list;
+  }
 
-    if (!list.length) {
-      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:28px;color:#6B7280;">Không tìm thấy mẫu xe khớp bộ lọc.</td></tr>';
-      return;
+  function renderCatalog() {
+    const list = getFilteredVehicles();
+    const rMeta = REGION_META[state.region] || REGION_META.tinh;
+    const gridEl = document.getElementById("qvProductGrid");
+    const tableCard = document.getElementById("priceTableCard");
+    const tbody = document.getElementById("qvTableBody");
+
+    if (gridEl && tableCard) {
+      gridEl.style.display = state.viewMode === "grid" ? "grid" : "none";
+      tableCard.style.display = state.viewMode === "table" ? "block" : "none";
     }
 
-    tbody.innerHTML = list.map(function (v) {
-      const feeVal = v[rMeta.feeKey];
-      const onRoadVal = v[rMeta.onRoadKey];
-      const isCmp = state.compareIds.indexOf(v.id) !== -1;
-      return (
-        '<tr>' +
-          '<td><strong>' + escapeHtml(v.code) + '</strong></td>' +
-          '<td><img class="qv-thumb" src="' + escapeHtml(v.images[0].src) + '" alt="' + escapeHtml(v.name) + '" data-open-detail="' + escapeHtml(v.id) + '" loading="lazy"></td>' +
-          '<td>' +
-            '<div class="qv-model-link" data-open-detail="' + escapeHtml(v.id) + '">' + escapeHtml(v.name) + '</div>' +
-            '<div style="margin-top:3px;">' +
-              (v.licenseRequired ? '<span class="qv-tag-a1">Bằng lái A1</span> ' : '<span class="qv-tag-nolicense">Không bằng lái</span> ') +
-              '<span style="font-size:12px;color:#6B7280;">' + escapeHtml(v.badge) + '</span>' +
-            '</div>' +
-          '</td>' +
-          '<td style="font-size:12.5px;color:#374151;">' +
-            '<strong>' + v.topSpeed + ' km/h</strong> · ' + escapeHtml(v.rangeText) + '<br>' +
-            '<span style="color:#6B7280;">' + new Intl.NumberFormat("vi-VN").format(v.maxPowerW) + 'W · Cốp ' + v.trunkLiters + 'L · Yên ' + v.seatHeightMm + ' mm</span>' +
-          '</td>' +
-          '<td class="num-col" style="font-weight:700;color:#111827;">' + formatVnd(v.price) + '</td>' +
-          '<td class="num-col" style="color:#6B7280;">' + (feeVal > 0 ? formatVnd(feeVal) : "Chờ biểu phí") + '</td>' +
-          '<td class="num-col" style="font-weight:800;color:#059669;">' + formatVnd(onRoadVal) + '</td>' +
-          '<td style="text-align:center;white-space:nowrap;">' +
-            '<button type="button" class="vf-btn vf-btn-blue vf-btn-sm" data-open-detail="' + escapeHtml(v.id) + '">Chi tiết</button> ' +
-            '<button type="button" class="vf-btn vf-btn-outline vf-btn-sm" style="' + (isCmp ? "border-color:#059669;color:#059669;background:#ECFDF5;" : "") + '" data-toggle-compare="' + escapeHtml(v.id) + '">' + (isCmp ? "Đã chọn" : "+ So sánh") + '</button>' +
-          '</td>' +
-        '</tr>'
-      );
-    }).join("");
-
-    tbody.querySelectorAll("[data-open-detail]").forEach(function (el) {
-      el.addEventListener("click", function () { openDetailModal(el.getAttribute("data-open-detail")); });
-    });
-    tbody.querySelectorAll("[data-toggle-compare]").forEach(function (el) {
-      el.addEventListener("click", function () { toggleCompare(el.getAttribute("data-toggle-compare")); });
-    });
-
-    // Also render crisp Mobile Cards for phone screens <= 768px
-    const mobileWrap = document.getElementById("qvMobileCards");
-    if (mobileWrap) {
+    if (gridEl) {
       if (!list.length) {
-        mobileWrap.innerHTML = '<div style="text-align:center;padding:24px;background:#FFFFFF;border-radius:10px;color:#6B7280;">Không tìm thấy mẫu xe khớp bộ lọc.</div>';
+        gridEl.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:36px;background:#FFFFFF;border-radius:8px;color:#727272;">Không tìm thấy mẫu xe khớp bộ lọc.</div>';
       } else {
-        mobileWrap.innerHTML = list.map(function (v) {
+        gridEl.innerHTML = list.map(function (v) {
           const onRoadVal = v[rMeta.onRoadKey];
           const isCmp = state.compareIds.indexOf(v.id) !== -1;
           return (
-            '<div class="qv-mcard">' +
-              '<div class="qv-mcard-top">' +
-                '<img class="qv-mcard-img" src="' + escapeHtml(v.images[0].src) + '" alt="' + escapeHtml(v.name) + '" data-open-detail="' + escapeHtml(v.id) + '" loading="lazy">' +
-                '<div>' +
-                  '<div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;">' +
-                    '<span style="font-size:11px;font-weight:800;color:#6B7280;">' + escapeHtml(v.code) + '</span>' +
-                    (v.licenseRequired ? '<span class="qv-tag-a1">Bằng A1</span>' : '<span class="qv-tag-nolicense">Không bằng lái</span>') +
-                  '</div>' +
-                  '<div class="qv-model-link" style="font-size:15.5px;" data-open-detail="' + escapeHtml(v.id) + '">' + escapeHtml(v.name) + '</div>' +
-                  '<div style="font-size:12px;color:#6B7280;margin-top:2px;">' + v.topSpeed + ' km/h · ' + escapeHtml(v.rangeText) + ' · Cốp ' + v.trunkLiters + 'L</div>' +
-                '</div>' +
+            '<article class="qv-card">' +
+              '<div class="qv-card-top">' +
+                '<span class="qv-card-code">' + escapeHtml(v.code) + '</span>' +
+                (v.licenseRequired ? '<span class="qv-tag-a1">Bằng lái A1</span>' : '<span class="qv-tag-nolicense">Không bằng lái</span>') +
               '</div>' +
-              '<div class="qv-mcard-prices">' +
-                '<div><span style="color:#6B7280;display:block;font-size:11px;">Giá niêm yết</span><strong>' + formatVnd(v.price) + '</strong></div>' +
-                '<div style="text-align:right;"><span style="color:#6B7280;display:block;font-size:11px;">' + escapeHtml(rMeta.onRoadCol) + '</span><strong style="color:#059669;">' + formatVnd(onRoadVal) + '</strong></div>' +
+              '<div class="qv-card-img-wrap" data-open-detail="' + escapeHtml(v.id) + '">' +
+                '<img src="' + escapeHtml(v.images[0].src) + '" alt="' + escapeHtml(v.name) + '" loading="lazy">' +
               '</div>' +
-              '<div class="qv-mcard-actions">' +
-                '<button type="button" class="vf-btn vf-btn-blue vf-btn-sm" data-open-detail="' + escapeHtml(v.id) + '">Xem Chi Tiết &amp; Thông Số</button>' +
-                '<button type="button" class="vf-btn vf-btn-outline vf-btn-sm" style="' + (isCmp ? "border-color:#059669;color:#059669;background:#ECFDF5;" : "") + '" data-toggle-compare="' + escapeHtml(v.id) + '">' + (isCmp ? "Đã chọn" : "+ So sánh") + '</button>' +
+              '<div class="qv-card-title" data-open-detail="' + escapeHtml(v.id) + '">' + escapeHtml(v.name) + '</div>' +
+              '<div class="qv-card-specs">' + v.topSpeed + ' km/h · ' + escapeHtml(v.rangeText) + ' · ' + new Intl.NumberFormat("vi-VN").format(v.maxPowerW) + 'W</div>' +
+              '<div class="qv-card-prices">' +
+                '<div><span>Giá niêm yết</span><strong>' + formatVnd(v.price) + '</strong></div>' +
+                '<div style="text-align:right;"><span>' + escapeHtml(rMeta.label) + '</span><strong class="green">' + (v[rMeta.feeKey] > 0 ? formatVnd(onRoadVal) : formatVnd(v.price) + '+') + '</strong></div>' +
               '</div>' +
-            '</div>'
+              '<div class="qv-card-actions">' +
+                '<button type="button" class="vf-btn vf-btn-soft vf-btn-sm" style="' + (isCmp ? "background:#ECFDF5;color:#059669;" : "") + '" data-toggle-compare="' + escapeHtml(v.id) + '">' + (isCmp ? "Đã chọn" : "+ So sánh") + '</button>' +
+                '<button type="button" class="vf-btn vf-btn-blue vf-btn-sm" data-open-detail="' + escapeHtml(v.id) + '">Xem chi tiết</button>' +
+              '</div>' +
+            '</article>'
           );
         }).join("");
-
-        mobileWrap.querySelectorAll("[data-open-detail]").forEach(function (el) {
-          el.addEventListener("click", function () { openDetailModal(el.getAttribute("data-open-detail")); });
-        });
-        mobileWrap.querySelectorAll("[data-toggle-compare]").forEach(function (el) {
-          el.addEventListener("click", function () { toggleCompare(el.getAttribute("data-toggle-compare")); });
-        });
       }
     }
+
+    if (tbody) {
+      document.getElementById("thFeeLabel").textContent = rMeta.feeCol;
+      document.getElementById("thOnRoadLabel").textContent = rMeta.onRoadCol;
+      if (!list.length) {
+        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:28px;color:#727272;">Không tìm thấy mẫu xe khớp bộ lọc.</td></tr>';
+      } else {
+        tbody.innerHTML = list.map(function (v) {
+          const feeVal = v[rMeta.feeKey];
+          const onRoadVal = v[rMeta.onRoadKey];
+          const isCmp = state.compareIds.indexOf(v.id) !== -1;
+          return (
+            '<tr>' +
+              '<td><strong>' + escapeHtml(v.code) + '</strong></td>' +
+              '<td><img class="qv-thumb" src="' + escapeHtml(v.images[0].src) + '" alt="' + escapeHtml(v.name) + '" data-open-detail="' + escapeHtml(v.id) + '" loading="lazy"></td>' +
+              '<td>' +
+                '<div class="qv-model-link" data-open-detail="' + escapeHtml(v.id) + '">' + escapeHtml(v.name) + '</div>' +
+                '<div style="margin-top:3px;">' +
+                  (v.licenseRequired ? '<span class="qv-tag-a1">Bằng lái A1</span> ' : '<span class="qv-tag-nolicense">Không bằng lái</span> ') +
+                  '<span style="font-size:12px;color:#727272;">' + escapeHtml(v.badge) + '</span>' +
+                '</div>' +
+              '</td>' +
+              '<td style="font-size:12.5px;color:#3C3C3C;">' +
+                '<strong>' + v.topSpeed + ' km/h</strong> · ' + escapeHtml(v.rangeText) + '<br>' +
+                '<span style="color:#727272;">' + new Intl.NumberFormat("vi-VN").format(v.maxPowerW) + 'W · Cốp ' + v.trunkLiters + 'L · Yên ' + v.seatHeightMm + ' mm</span>' +
+              '</td>' +
+              '<td class="num-col" style="font-weight:700;color:#0B0B0B;">' + formatVnd(v.price) + '</td>' +
+              '<td class="num-col" style="color:#727272;">' + (feeVal > 0 ? formatVnd(feeVal) : "Chờ biểu phí") + '</td>' +
+              '<td class="num-col" style="font-weight:800;color:#059669;">' + formatVnd(onRoadVal) + '</td>' +
+              '<td style="text-align:center;white-space:nowrap;">' +
+                '<button type="button" class="vf-btn vf-btn-blue vf-btn-sm" data-open-detail="' + escapeHtml(v.id) + '">Chi tiết</button> ' +
+                '<button type="button" class="vf-btn vf-btn-outline vf-btn-sm" style="' + (isCmp ? "border-color:#059669;color:#059669;background:#ECFDF5;" : "") + '" data-toggle-compare="' + escapeHtml(v.id) + '">' + (isCmp ? "Đã chọn" : "+ So sánh") + '</button>' +
+              '</td>' +
+            '</tr>'
+          );
+        }).join("");
+      }
+    }
+
+    document.querySelectorAll("#bang-gia-qv7 [data-open-detail]").forEach(function (el) {
+      el.addEventListener("click", function () { openDetailModal(el.getAttribute("data-open-detail")); });
+    });
+    document.querySelectorAll("#bang-gia-qv7 [data-toggle-compare]").forEach(function (el) {
+      el.addEventListener("click", function () { toggleCompare(el.getAttribute("data-toggle-compare")); });
+    });
   }
 
-  function initTableControls() {
+  function initCatalogControls() {
+    document.querySelectorAll(".vf-seg-pill").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.catalogSeg = btn.getAttribute("data-seg");
+        document.querySelectorAll(".vf-seg-pill").forEach(function (b) { b.classList.toggle("active", b === btn); });
+        renderCatalog();
+      });
+    });
+
     document.querySelectorAll(".region-btn").forEach(function (btn) {
       btn.addEventListener("click", function () {
         state.region = btn.getAttribute("data-region");
         document.querySelectorAll(".region-btn").forEach(function (b) { b.classList.toggle("active", b === btn); });
-        renderPriceTable();
+        renderCatalog();
       });
     });
 
-    const binds = [
-      ["tableSearch", "input", "search"],
-      ["tableLicense", "change", "license"],
-      ["tablePin", "change", "pinPlan"],
-      ["tableSort", "change", "sort"]
-    ];
-    binds.forEach(function (b) {
-      const el = document.getElementById(b[0]);
-      if (el) el.addEventListener(b[1], function () { state[b[2]] = el.value; renderPriceTable(); });
+    document.querySelectorAll(".view-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.viewMode = btn.getAttribute("data-view");
+        document.querySelectorAll(".view-btn").forEach(function (b) { b.classList.toggle("active", b === btn); });
+        renderCatalog();
+      });
     });
 
-    renderPriceTable();
+    const searchEl = document.getElementById("tableSearch");
+    const sortEl = document.getElementById("tableSort");
+    if (searchEl) searchEl.addEventListener("input", function () { state.search = searchEl.value; renderCatalog(); });
+    if (sortEl) sortEl.addEventListener("change", function () { state.sort = sortEl.value; renderCatalog(); });
+
+    renderCatalog();
   }
 
-  /* ================= 4. DETAILED PRODUCT MODAL ================= */
+  /* ================= 5. DETAILED PDP MODAL (COLOR SYNCED) ================= */
   function buildSpecTableHtml(title, rows) {
     const trs = rows.map(function (p) {
       return '<tr><td>' + escapeHtml(p[0]) + '</td><td>' + escapeHtml(p[1]) + '</td></tr>';
@@ -362,10 +465,13 @@
     return '<div class="spec-group-card"><div class="spec-group-head">' + escapeHtml(title) + '</div><table class="spec-table"><tbody>' + trs + '</tbody></table></div>';
   }
 
-  function openDetailModal(vehicleId) {
+  function openDetailModal(vehicleId, initialColorIdx) {
     const v = getVehicleById(vehicleId);
     if (!v) return;
-    state.selectedColorIndex = 0;
+    const colors = Array.isArray(v.colors) && v.colors.length ? v.colors : [{ name: "Tiêu chuẩn", hex: "#111827" }];
+    state.selectedColorIndex = (typeof initialColorIdx === "number" && initialColorIdx < colors.length) ? initialColorIdx : 0;
+    const initColor = colors[state.selectedColorIndex];
+    const startImg = (initColor && initColor.img) ? initColor.img : v.images[0].src;
 
     const modal = document.getElementById("detailModal");
     const segEl = document.getElementById("detailModalSeg");
@@ -377,11 +483,12 @@
     titleEl.textContent = v.name;
 
     const thumbsHtml = v.images.map(function (img, idx) {
-      return '<button type="button" class="thumb-btn ' + (idx === 0 ? "active" : "") + '" data-thumb-idx="' + idx + '"><img src="' + escapeHtml(img.src) + '" alt="' + escapeHtml(img.caption) + '"></button>';
+      return '<button type="button" class="thumb-btn ' + (img.src === startImg ? "active" : "") + '" data-thumb-idx="' + idx + '"><img src="' + escapeHtml(img.src) + '" alt="' + escapeHtml(img.caption) + '"></button>';
     }).join("");
 
-    const swatchesHtml = v.colors.map(function (c, idx) {
-      return '<button type="button" class="swatch-btn ' + (idx === 0 ? "active" : "") + '" data-color-idx="' + idx + '"><span class="color-dot" style="background:' + escapeHtml(c.hex) + ';"></span><span>' + escapeHtml(c.name) + '</span></button>';
+    const swatchesHtml = colors.map(function (c, idx) {
+      const act = idx === state.selectedColorIndex;
+      return '<button type="button" class="swatch-btn ' + (act ? "active" : "") + '" aria-pressed="' + (act ? "true" : "false") + '" data-color-idx="' + idx + '"><span class="color-dot" style="background:' + escapeHtml(c.hex) + ';"></span><span class="swatch-lbl">' + escapeHtml(c.name) + '</span></button>';
     }).join("");
 
     const highlightsHtml = v.highlights.map(function (h) { return "<li>" + escapeHtml(h) + "</li>"; }).join("");
@@ -402,8 +509,8 @@
     bodyEl.innerHTML = (
       '<div class="detail-top">' +
         '<div>' +
-          '<div class="gallery-main"><img id="detailMainImg" src="' + escapeHtml(v.images[0].src) + '" alt="' + escapeHtml(v.name) + '"></div>' +
-          '<div id="detailImgCaption" class="gallery-caption">' + escapeHtml(v.images[0].caption) + '</div>' +
+          '<div class="gallery-main"><img id="detailMainImg" src="' + escapeHtml(startImg) + '" alt="' + escapeHtml(v.name) + '"></div>' +
+          '<div id="detailImgCaption" class="gallery-caption">' + escapeHtml(v.name + " — Màu " + initColor.name) + '</div>' +
           '<div class="gallery-thumbs">' + thumbsHtml + '</div>' +
           '<div style="margin-top:14px;background:#F8FAFF;border:1px solid #DBEAFE;border-radius:6px;padding:12px 14px;">' +
             '<div style="font-size:12px;font-weight:700;color:#1464F4;margin-bottom:6px;text-transform:uppercase;">Quà tặng &amp; Đặc quyền tại VinFast Quang Vinh 7:</div>' +
@@ -417,9 +524,9 @@
             '<div class="detail-kpi"><span>Quãng đường / 1 lần sạc</span><strong>' + escapeHtml(v.rangeText) + '</strong></div>' +
             '<div class="detail-kpi"><span>Tốc độ tối đa</span><strong>' + v.topSpeed + ' km/h</strong></div>' +
             '<div class="detail-kpi"><span>Công suất (Danh định / Tối đa)</span><strong>' + v.ratedPowerW + 'W / ' + v.maxPowerW + 'W</strong></div>' +
-            '<div class="detail-kpi"><span>Cốp / Chiều cao yên</span><strong>' + v.trunkLiters + 'L · ' + v.seatHeightMm + ' mm</strong></div>' +
+            '<div class="detail-kpi"><span>Cốp / Chiều cao yên</span><strong>' + escapeHtml(v.trunkNote || (v.trunkLiters + "L")) + ' · ' + v.seatHeightMm + ' mm</strong></div>' +
           '</div>' +
-          '<div style="font-size:12.5px;font-weight:700;">Màu sắc chính hãng (<span id="selectedColorName">' + escapeHtml(v.colors[0].name) + '</span>):</div>' +
+          '<div style="font-size:13px;font-weight:700;color:#0B0B0B;">Chọn màu sắc (<span id="selectedColorName">' + escapeHtml(initColor.name) + '</span>):</div>' +
           '<div class="color-swatches">' + swatchesHtml + '</div>' +
           '<ul class="detail-highlights">' + highlightsHtml + '</ul>' +
           '<div style="background:#ECFDF5;border-left:4px solid #059669;padding:10px 13px;border-radius:4px;font-size:13px;color:#065F46;margin-bottom:14px;"><strong>Phù hợp nhất cho:</strong> ' + escapeHtml(v.fitFor) + '</div>' +
@@ -452,14 +559,23 @@
     bodyEl.querySelectorAll("[data-color-idx]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         const idx = Number(btn.getAttribute("data-color-idx"));
+        const col = colors[idx];
         state.selectedColorIndex = idx;
-        document.getElementById("selectedColorName").textContent = v.colors[idx].name;
-        bodyEl.querySelectorAll("[data-color-idx]").forEach(function (b) { b.classList.toggle("active", b === btn); });
+        document.getElementById("selectedColorName").textContent = col.name;
+        bodyEl.querySelectorAll("[data-color-idx]").forEach(function (b) {
+          const isAct = b === btn;
+          b.classList.toggle("active", isAct);
+          b.setAttribute("aria-pressed", isAct ? "true" : "false");
+        });
+        if (col.img) {
+          document.getElementById("detailMainImg").src = col.img;
+          document.getElementById("detailImgCaption").textContent = v.name + " — Màu " + col.name;
+        }
       });
     });
 
     document.getElementById("detailBookRideBtn").addEventListener("click", function () {
-      const color = v.colors[state.selectedColorIndex] ? v.colors[state.selectedColorIndex].name : "";
+      const color = colors[state.selectedColorIndex] ? colors[state.selectedColorIndex].name : "";
       const leadVeh = document.getElementById("leadVehicle");
       const leadNote = document.getElementById("leadNote");
       if (leadVeh) leadVeh.value = v.name;
@@ -484,105 +600,117 @@
     document.body.style.overflow = "hidden";
   }
 
-  function closeModal(id) {
-    const m = document.getElementById(id);
+  function closeModal(modalId) {
+    const m = document.getElementById(modalId);
     if (m) m.classList.remove("open");
-    document.body.style.overflow = "";
+    if (!document.querySelector(".modal-backdrop.open")) document.body.style.overflow = "";
   }
 
-  /* ================= 5. COMPARISON TOOL ================= */
+  /* ================= 6. COMPARISON ================= */
   function toggleCompare(vehicleId) {
     const idx = state.compareIds.indexOf(vehicleId);
     if (idx !== -1) state.compareIds.splice(idx, 1);
     else {
-      if (state.compareIds.length >= 3) { alert("Chỉ nên chọn tối đa 3 xe để so sánh rõ nhất."); return; }
+      if (state.compareIds.length >= 3) {
+        alert("Chỉ chọn tối đa 3 mẫu xe để đối chiếu rõ ràng nhất.");
+        return;
+      }
       state.compareIds.push(vehicleId);
     }
     renderCompareBar();
-    renderPriceTable();
+    renderCatalog();
   }
 
   function renderCompareBar() {
     const bar = document.getElementById("compareBar");
-    const countEl = document.getElementById("compareCount");
-    const chipsEl = document.getElementById("compareChips");
-    if (!bar || !chipsEl) return;
-    countEl.textContent = String(state.compareIds.length);
+    const chips = document.getElementById("compareChips");
+    const count = document.getElementById("compareCount");
+    if (!bar || !chips) return;
+    count.textContent = String(state.compareIds.length);
     bar.classList.toggle("visible", state.compareIds.length > 0);
-    chipsEl.innerHTML = state.compareIds.map(function (id) {
+    chips.innerHTML = state.compareIds.map(function (id) {
       const v = getVehicleById(id);
-      return v ? '<span class="compare-chip">' + escapeHtml(v.name) + ' <button type="button" data-rm-cmp="' + escapeHtml(v.id) + '">&times;</button></span>' : "";
+      if (!v) return "";
+      return '<span class="compare-chip">' + escapeHtml(v.name.replace("VinFast ", "")) + '<button type="button" data-rm-cmp="' + escapeHtml(id) + '">&times;</button></span>';
     }).join("");
-    chipsEl.querySelectorAll("[data-rm-cmp]").forEach(function (b) {
+    chips.querySelectorAll("[data-rm-cmp]").forEach(function (b) {
       b.addEventListener("click", function () { toggleCompare(b.getAttribute("data-rm-cmp")); });
     });
   }
 
   function openCompareModal() {
-    if (state.compareIds.length < 2) { alert("Chọn ít nhất 2 phiên bản để mở bảng đối chiếu."); return; }
-    const list = state.compareIds.map(getVehicleById).filter(Boolean);
-    const bodyEl = document.getElementById("compareModalBody");
+    const items = state.compareIds.map(getVehicleById).filter(Boolean);
+    if (items.length < 2) { alert("Vui lòng chọn ít nhất 2 mẫu xe để so sánh."); return; }
     const modal = document.getElementById("compareModal");
-    function row(lbl, fn) {
-      return '<tr><th>' + escapeHtml(lbl) + '</th>' + list.map(function (v) { return '<td>' + fn(v) + '</td>'; }).join("") + '</tr>';
+    const body = document.getElementById("compareModalBody");
+
+    function row(label, fn) {
+      return "<tr><td><strong>" + escapeHtml(label) + "</strong></td>" + items.map(function (v) { return "<td>" + fn(v) + "</td>"; }).join("") + "</tr>";
     }
-    const headers = list.map(function (v) {
-      return '<th style="text-align:center;"><img src="' + escapeHtml(v.images[0].src) + '" alt="' + escapeHtml(v.name) + '"><div>' + escapeHtml(v.name) + '</div><div style="color:#1464F4;">' + formatVnd(v.price) + '</div></th>';
+
+    const headCols = items.map(function (v) {
+      return '<th style="text-align:center;"><img src="' + escapeHtml(v.images[0].src) + '" alt="' + escapeHtml(v.name) + '"><div>' + escapeHtml(v.name) + '</div></th>';
     }).join("");
-    bodyEl.innerHTML = (
-      '<div style="overflow-x:auto;"><table class="compare-table"><thead><tr><th style="width:170px;">Tiêu chí</th>' + headers + '</tr></thead><tbody>' +
-        row("Bao tên Tuyến tỉnh", function (v) { return "<strong style='color:#059669;'>" + formatVnd(v.onRoadTinh) + "</strong>"; }) +
-        row("Bao tên Hải Phòng", function (v) { return formatVnd(v.onRoadHP); }) +
-        row("Bao tên Hà Nội", function (v) { return formatVnd(v.onRoadHN); }) +
-        row("Bằng lái A1", function (v) { return v.licenseRequired ? "Cần A1" : "<strong style='color:#059669;'>Không cần</strong>"; }) +
-        row("Pin / Hình thức", function (v) { return escapeHtml(v.pinPlanLabel); }) +
-        row("Quãng đường", function (v) { return "<strong>" + escapeHtml(v.rangeText) + "</strong>"; }) +
-        row("Tốc độ tối đa", function (v) { return "<strong>" + v.topSpeed + " km/h</strong>"; }) +
-        row("Công suất tối đa", function (v) { return new Intl.NumberFormat("vi-VN").format(v.maxPowerW) + " W"; }) +
-        row("Thể tích cốp", function (v) { return "<strong>" + v.trunkLiters + " lít</strong>"; }) +
-        row("Chiều cao yên / Trọng lượng", function (v) { return v.seatHeightMm + " mm · " + v.weightKg + " kg"; }) +
-      '</tbody></table></div>'
-    );
+
+    body.innerHTML = '<div style="overflow-x:auto;"><table class="compare-table"><thead><tr><th>Tiêu chí đối chiếu</th>' + headCols + '</tr></thead><tbody>' +
+      row("Giá Niêm Yết", function (v) { return "<strong>" + formatVnd(v.price) + "</strong>"; }) +
+      row("Bao tên Tuyến tỉnh", function (v) { return "<strong style='color:#059669;'>" + formatVnd(v.onRoadTinh) + "</strong>"; }) +
+      row("Bao tên Hải Phòng", function (v) { return formatVnd(v.onRoadHP); }) +
+      row("Bao tên Hà Nội", function (v) { return formatVnd(v.onRoadHN); }) +
+      row("Yêu cầu bằng lái", function (v) { return v.licenseRequired ? "Cần bằng A1" : "Không cần bằng lái"; }) +
+      row("Hình thức Pin", function (v) { return escapeHtml(v.pinPlanLabel); }) +
+      row("Quãng đường / 1 lần sạc", function (v) { return escapeHtml(v.rangeText); }) +
+      row("Tốc độ tối đa", function (v) { return v.topSpeed + " km/h"; }) +
+      row("Công suất tối đa", function (v) { return new Intl.NumberFormat("vi-VN").format(v.maxPowerW) + " W"; }) +
+      row("Thể tích cốp", function (v) { return escapeHtml(v.trunkNote || (v.trunkLiters + " lít")); }) +
+      row("Chiều cao yên / Nặng", function (v) { return v.seatHeightMm + " mm / " + v.weightKg + " kg"; }) +
+      '</tbody></table></div>';
+
     modal.classList.add("open");
     document.body.style.overflow = "hidden";
   }
 
-  /* ================= 6. CALCULATORS ================= */
+  /* ================= 7. CALCULATORS ================= */
   function updateInstallmentCalc() {
     const sel = document.getElementById("calcVehicleSelect");
-    const downSel = document.getElementById("calcDownPct");
-    const monthsSel = document.getElementById("calcMonths");
-    const rateInput = document.getElementById("calcRate");
-    if (!sel) return;
+    const downEl = document.getElementById("calcDownPct");
+    const monthsEl = document.getElementById("calcMonths");
+    const rateEl = document.getElementById("calcRate");
+    if (!sel || !downEl || !monthsEl || !rateEl) return;
+
     const v = getVehicleById(sel.value) || VEHICLES[0];
-    const basePrice = v.onRoadTinh;
-    const downPct = Number(downSel.value);
-    const months = Number(monthsSel.value);
-    const rateMonthly = Number(rateInput.value) / 100;
-    const downPayment = basePrice * (downPct / 100);
-    const loanAmount = basePrice - downPayment;
-    const monthlyPay = (loanAmount * (1 + rateMonthly * months)) / months;
+    const base = v.onRoadTinh > v.price ? v.onRoadTinh : v.price;
+    const downPct = Number(downEl.value || 30);
+    const months = Number(monthsEl.value || 12);
+    const ratePct = Number(rateEl.value || 1.5);
 
     document.getElementById("calcDownPctLabel").textContent = downPct + "%";
-    document.getElementById("calcRateLabel").textContent = rateInput.value.replace(".", ",") + "%/tháng";
+    document.getElementById("calcRateLabel").textContent = ratePct.toFixed(1).replace(".", ",") + "%/tháng";
+
+    const downPayment = Math.round(base * (downPct / 100));
+    const loanAmount = base - downPayment;
+    const monthlyPayment = Math.round((loanAmount / months) + (loanAmount * (ratePct / 100)));
+
     document.getElementById("resDownPayment").textContent = formatVnd(downPayment);
     document.getElementById("resLoan").textContent = formatVnd(loanAmount);
-    document.getElementById("resMonthly").textContent = formatVnd(monthlyPay);
+    document.getElementById("resMonthly").textContent = formatVnd(monthlyPayment);
   }
 
   function updateSavingsCalc() {
-    const kmRange = document.getElementById("kmPerDayRange");
-    if (!kmRange) return;
-    const kmDay = Number(kmRange.value);
-    const kmMonth = kmDay * 30;
-    const gasMonth = (kmMonth / 100) * 60000;
-    const evMonth = (kmMonth / 100) * 9000;
-    const saveYear = (gasMonth - evMonth) * 12;
-    document.getElementById("kmPerDayLabel").textContent = kmDay + " km/ngày (" + kmMonth + " km/tháng)";
-    document.getElementById("savGasMonthly").textContent = formatVnd(gasMonth) + " / tháng";
-    document.getElementById("savEvMonthly").textContent = formatVnd(evMonth) + " / tháng";
-    document.getElementById("savYearly").textContent = formatVnd(saveYear) + " / năm";
-    document.getElementById("sav8Years").textContent = "Sau 8 năm tiết kiệm khoảng " + formatVnd(saveYear * 8) + " (chuẩn bảng so sánh Quang Vinh 7).";
+    const kmEl = document.getElementById("kmPerDayRange");
+    if (!kmEl) return;
+    const kmPerDay = Number(kmEl.value || 20);
+    document.getElementById("kmPerDayLabel").textContent = kmPerDay + " km/ngày";
+
+    const kmMonth = kmPerDay * 30;
+    const gasMonth = Math.round((kmMonth / 100) * 60000);
+    const evMonth = Math.round((kmMonth / 100) * 9000);
+    const yearSave = (gasMonth - evMonth) * 12;
+
+    document.getElementById("savGasMonthly").textContent = formatVnd(gasMonth);
+    document.getElementById("savEvMonthly").textContent = formatVnd(evMonth);
+    document.getElementById("savYearly").textContent = formatVnd(yearSave) + " / năm";
+    document.getElementById("sav8Years").textContent = "Sau 8 năm sử dụng tiết kiệm: " + formatVnd(yearSave * 8);
   }
 
   function initCalculators() {
@@ -592,7 +720,7 @@
       calcSel.innerHTML = VEHICLES.map(function (v) {
         return '<option value="' + escapeHtml(v.id) + '">' + escapeHtml(v.code + " - " + v.name) + ' (Bao tên tỉnh: ' + formatVnd(v.onRoadTinh) + ')</option>';
       }).join("");
-      calcSel.value = "evo-grand";
+      calcSel.value = "evo-grand-ii";
       calcSel.addEventListener("change", updateInstallmentCalc);
     }
     if (leadSel) {
@@ -610,7 +738,7 @@
     updateSavingsCalc();
   }
 
-  /* ================= 7. FLOATING AI ADVISOR ================= */
+  /* ================= 8. FLOATING AI ADVISOR ================= */
   function buildAiReply(query) {
     const q = query.toLowerCase();
     let picks = [];
@@ -625,11 +753,11 @@
       picks = ["evo-thue-pin", "feliz-ii-thue-pin", "kyo-thue-pin", "viper-thue-pin", "kinet-thue-pin"].map(getVehicleById).filter(Boolean);
       intro = "Các mẫu hỗ trợ Thuê pin & Đổi pin nhanh < 2 phút tại trạm V-Green:";
     } else if (q.indexOf("đi làm") !== -1 || q.indexOf("cốp") !== -1 || q.indexOf("20") !== -1 || q.indexOf("26") !== -1) {
-      picks = ["evo-grand", "evo-kem-pin", "feliz-2025", "feliz-2027"].map(getVehicleById).filter(Boolean);
+      picks = ["evo-grand-ii", "evo-grand", "evo-kem-pin", "feliz-2027"].map(getVehicleById).filter(Boolean);
       intro = "Các mẫu đi làm cốp siêu rộng 34-35L, đi xa tới 262 km bán chạy nhất:";
     } else {
       const found = VEHICLES.filter(function (v) { return v.name.toLowerCase().indexOf(q) !== -1; });
-      picks = found.length ? found.slice(0, 4) : ["evo-grandlite", "evo-grand", "kyo-kem-pin", "kinet-kem-pin"].map(getVehicleById).filter(Boolean);
+      picks = found.length ? found.slice(0, 4) : ["evo-grand-ii", "evo-grandlite", "kyo-kem-pin", "kinet-kem-pin"].map(getVehicleById).filter(Boolean);
       intro = found.length ? "Thông tin mẫu xe anh/chị tìm:" : "Gợi ý các dòng xe nổi bật tại VinFast Quang Vinh 7:";
     }
 
@@ -686,7 +814,19 @@
     }
   }
 
-  /* ================= 8. LEAD FORM & MODALS ================= */
+  /* ================= 9. FAQ, LEAD FORM & MODALS ================= */
+  function initFaqAccordion() {
+    document.querySelectorAll(".vf-faq-q").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const item = btn.closest(".vf-faq-item");
+        if (!item) return;
+        const willOpen = !item.classList.contains("open");
+        document.querySelectorAll(".vf-faq-item").forEach(function (i) { i.classList.remove("open"); });
+        if (willOpen) item.classList.add("open");
+      });
+    });
+  }
+
   function loadLeads() {
     try { return JSON.parse(localStorage.getItem(LEADS_STORAGE_KEY) || "[]"); } catch (e) { return []; }
   }
@@ -738,7 +878,12 @@
         updateLeadBadge();
         if (statusEl) {
           statusEl.className = "form-status success";
-          statusEl.textContent = "Đã lưu thông tin khách " + lead.name + " (" + lead.phone + ") quan tâm " + lead.vehicle + ". Showroom Quang Vinh 7 sẽ liên hệ trong 5 phút.";
+          statusEl.innerHTML =
+            'Đã ghi nhận lịch của <strong>' + escapeHtml(lead.name) + '</strong> (' + escapeHtml(lead.phone) + ') quan tâm <strong>' + escapeHtml(lead.vehicle) + '</strong>.' +
+            '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">' +
+              '<a href="' + escapeHtml(STORE.zaloUrl || "https://zalo.me/0329734916") + '" target="_blank" rel="noopener" class="vf-btn vf-btn-zalo vf-btn-sm">Nhắn Zalo Minh Tú (0329.734.916) ngay</a>' +
+              '<a href="tel:0329734916" class="vf-btn vf-btn-blue vf-btn-sm">Gọi xác nhận suất quà ngay</a>' +
+            '</div>';
         }
         form.reset();
       });
@@ -751,18 +896,18 @@
     if (closeDetail) closeDetail.addEventListener("click", function () { closeModal("detailModal"); });
     if (closeCompare) closeCompare.addEventListener("click", function () { closeModal("compareModal"); });
     if (openCompareBtn) openCompareBtn.addEventListener("click", openCompareModal);
-    if (clearCompareBtn) clearCompareBtn.addEventListener("click", function () { state.compareIds = []; renderCompareBar(); renderPriceTable(); });
+    if (clearCompareBtn) clearCompareBtn.addEventListener("click", function () { state.compareIds = []; renderCompareBar(); renderCatalog(); });
 
     ["detailModal", "compareModal"].forEach(function (id) {
       const m = document.getElementById(id);
       if (m) m.addEventListener("click", function (e) { if (e.target === m) closeModal(id); });
     });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") { closeModal("detailModal"); closeModal("compareModal"); }
+      if (e.key === "Escape") { closeMegaMenu(); closeModal("detailModal"); closeModal("compareModal"); }
     });
   }
 
-  /* ================= 9. MOBILE DRAWER & TOUCH SWIPE ================= */
+  /* ================= 10. MOBILE DRAWER & TOUCH SWIPE ================= */
   function attachHorizontalSwipe(el, onLeft, onRight) {
     if (!el) return;
     let startX = 0;
@@ -793,8 +938,7 @@
       });
     }
 
-    const stageCanvas = document.querySelector(".vf-stage-canvas");
-    attachHorizontalSwipe(stageCanvas, function () {
+    attachHorizontalSwipe(document.querySelector(".vf-stage-canvas"), function () {
       const btn = document.getElementById("stageNextBtn");
       if (btn) btn.click();
     }, function () {
@@ -802,8 +946,7 @@
       if (btn) btn.click();
     });
 
-    const heroEl = document.getElementById("top");
-    attachHorizontalSwipe(heroEl, function () {
+    attachHorizontalSwipe(document.getElementById("top"), function () {
       const btn = document.getElementById("heroNextBtn");
       if (btn) btn.click();
     }, function () {
@@ -813,11 +956,13 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
+    safeRun("MegaMenu", initMegaMenu);
     safeRun("HeroSlider", initHeroSlider);
     safeRun("StageCarousel", initStageControls);
-    safeRun("PriceTable", initTableControls);
+    safeRun("Catalog", initCatalogControls);
     safeRun("Calculators", initCalculators);
     safeRun("AiAdvisor", initAiAdvisor);
+    safeRun("FaqAccordion", initFaqAccordion);
     safeRun("LeadAndModals", initLeadAndModals);
     safeRun("MobileExperience", initMobileExperience);
   });

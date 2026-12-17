@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>VinFast Quang Vinh 7 - Vũ Thư | Xe Máy Điện VinFast Chính Hãng</title>
-  <meta name="description" content="Showroom VinFast Quang Vinh 7 - Vũ Thư. Đầy đủ 31 phiên bản xe máy điện VinFast chính hãng từ Phổ thông, Trung cấp đến Cao cấp, bảng giá bao tên 3 khu vực và thông số chi tiết từng dòng xe.">
+  <meta name="description" content="Showroom VinFast Quang Vinh 7 - 33/2 khu Minh Tân 2, xã Vũ Thư, tỉnh Hưng Yên. Đầy đủ 31 phiên bản xe máy điện VinFast chính hãng, giá bao tên minh bạch, tính trả góp và xưởng dịch vụ 5S.">
   <meta property="og:title" content="VinFast Quang Vinh 7 - Vũ Thư | Xe Máy Điện VinFast Chính Hãng">
-  <meta property="og:image" content="assets/images/hero-slide-1.jpg">
+  <meta property="og:image" content="assets/images/showroom-front.jpg">
   <meta name="theme-color" content="#1464F4">
-  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="VinFast QV7">
   <link rel="manifest" href="manifest.json">
@@ -16,13 +16,13 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=20261216v4">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Mulish:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=20261217v7">
 </head>
 <body>
 
-  <!-- CLEAN OFFICIAL-STYLE WHITE HEADER -->
-  <header class="vf-header">
+  <!-- 1. CLEAN OFFICIAL VINFAST HEADER (74px) -->
+  <header class="vf-header" id="vfHeader">
     <div class="vf-header-inner">
       <a href="#top" class="vf-brand">
         <svg class="vf-v-logo" viewBox="0 0 40 40" fill="none" aria-hidden="true">
@@ -34,19 +34,22 @@
       </a>
 
       <nav class="vf-nav" aria-label="Điều hướng chính">
-        <a href="#san-khau-xe">Xe máy điện</a>
+        <button type="button" id="megaMenuTrigger" class="vf-nav-trigger" aria-expanded="false" aria-controls="vfMegaMenu">
+          Xe máy điện
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </button>
+        <a href="#san-khau-xe">Phân khúc</a>
         <a href="#bang-gia-qv7">Bảng giá 31 xe</a>
-        <a href="#uu-dai-qv7">Ưu đãi Quang Vinh 7</a>
-        <a href="#so-sanh-chi-phi">Xăng vs Điện</a>
-        <a href="#tinh-tra-gop">Tính trả góp</a>
+        <a href="#hau-mai-qv7">Hậu mãi &amp; Ưu đãi</a>
+        <a href="#he-sinh-thai-qv7">Hệ sinh thái</a>
         <a href="#showroom-vu-thu">Showroom Vũ Thư</a>
       </nav>
 
       <div class="vf-header-right">
-        <a href="tel:0329734916" class="vf-phone-link">0329.734.916 - 0886.838.194</a>
+        <a href="tel:0329734916" class="vf-phone-link">0329.734.916</a>
         <a href="#showroom-vu-thu" class="vf-btn vf-btn-blue">Đăng ký lái thử</a>
         <button type="button" id="mobileMenuBtn" class="vf-menu-btn" aria-label="Mở menu điều hướng">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="18" x2="21" y2="18"></line>
@@ -54,88 +57,154 @@
         </button>
       </div>
     </div>
+
+    <!-- VINFAST DESKTOP MEGA MENU DRAWER ("XE MÁY ĐIỆN") -->
+    <div id="vfMegaMenu" class="vf-mega-menu" aria-hidden="true">
+      <div class="vf-mega-inner">
+        <aside class="vf-mega-side">
+          <div class="vf-mega-side-label">Phân khúc xe máy điện</div>
+          <button type="button" class="vf-mega-tab active" data-mega-tier="cao-cap">Xe cao cấp (5 dòng)</button>
+          <button type="button" class="vf-mega-tab" data-mega-tier="trung-cap">Xe trung cấp (8 dòng)</button>
+          <button type="button" class="vf-mega-tab" data-mega-tier="pho-thong">Xe phổ thông · Học sinh (8 dòng)</button>
+
+          <div class="vf-mega-side-label" style="margin-top:18px;">Công cụ hỗ trợ</div>
+          <a href="#tinh-tra-gop" class="vf-mega-tool-link">Dự toán chi phí trả góp</a>
+          <a href="#so-sanh-chi-phi" class="vf-mega-tool-link">Tính chi phí sử dụng</a>
+          <a href="#showroom-vu-thu" class="vf-mega-tool-link">Đăng ký lái thử tại Vũ Thư</a>
+          <a href="#bang-gia-qv7" class="vf-mega-all-btn">Xem đủ 31 phiên bản</a>
+        </aside>
+        <div class="vf-mega-grid" id="megaMenuGrid"></div>
+      </div>
+    </div>
   </header>
 
   <!-- MOBILE SLIDE-DOWN MENU DRAWER -->
   <nav id="mobileDrawer" class="vf-mobile-drawer" aria-label="Menu di động">
-    <a href="#san-khau-xe">Xe máy điện (3 phân khúc)</a>
+    <a href="#san-khau-xe">Khám phá các dòng xe</a>
     <a href="#bang-gia-qv7">Bảng giá 31 phiên bản QV7</a>
-    <a href="#uu-dai-qv7">Ưu đãi &amp; Quà tặng Quang Vinh 7</a>
+    <a href="#hau-mai-qv7">Bảo hành &amp; Quà tặng Quang Vinh 7</a>
     <a href="#so-sanh-chi-phi">So sánh Xăng vs Điện</a>
     <a href="#tinh-tra-gop">Tính trả góp nhanh</a>
-    <a href="#showroom-vu-thu">Showroom, Bản đồ &amp; Lái thử</a>
+    <a href="#he-sinh-thai-qv7">Hệ sinh thái &amp; Đổi pin V-Green</a>
+    <a href="#showroom-vu-thu">Showroom Vũ Thư &amp; Lái thử</a>
   </nav>
 
-  <!-- FULL-BLEED CINEMATIC HERO SLIDER (MATCHING VINFASTAUTO.COM) -->
+  <!-- 2. FULL-BLEED CINEMATIC HERO CAROUSEL (3 SLIDES, ZERO TEXT COLLISION) -->
   <section id="top" class="vf-hero-slider" aria-label="Banner nổi bật VinFast Quang Vinh 7">
-    <!-- Slide 1: Sadie & Rasad -->
+    <!-- Slide 1: Sadie & Rasad (Properly Split Left/Right Callouts) -->
     <div class="vf-slide active" data-slide-idx="0" style="background-image:url('assets/images/hero-slide-1.jpg');">
       <div class="vf-slide-scrim"></div>
       <div class="vf-slide-content">
-        <div>
+        <div class="vf-hero-top">
           <h1 class="vf-hero-headline">HAI PHONG CÁCH - TRỌN CHẤT RIÊNG</h1>
-          <div class="vf-hero-subhead">VinFast Quang Vinh 7 - Khu Minh Tân, Vũ Thư · Bảng giá áp dụng 14/12 - 18/12/2026</div>
+          <div class="vf-hero-subhead">VinFast Quang Vinh 7 · 33/2 khu Minh Tân 2, Vũ Thư · Áp dụng bảng giá 14/12 - 18/12/2026</div>
         </div>
-        <div class="vf-hero-bottom">
-          <div class="vf-hero-callout">
-            <div class="vf-hero-callout-row">
+        <div class="vf-hero-split-grid">
+          <div class="vf-hero-card">
+            <div class="vf-hero-card-meta">
               <div>
                 <div class="vf-hero-model-script">Sadie</div>
-                <div class="vf-hero-model-sub">Chuẩn mực thanh lịch mới · Thời thượng theo cách riêng</div>
+                <div class="vf-hero-model-sub">Chuẩn mực thanh lịch · Kèm 2 Pin</div>
               </div>
               <div class="vf-hero-price-pill">
-                <span>Giá chỉ từ</span>
-                <strong>51.900.000 VNĐ*</strong>
+                <span>Giá niêm yết</span>
+                <strong>51.900.000 đ</strong>
               </div>
             </div>
-            <button type="button" class="vf-hero-cta" data-hero-open="sadie-2pin">ĐẶT CỌC NGAY</button>
+            <button type="button" class="vf-hero-cta" data-hero-open="sadie-2pin">ĐẶT CỌC &amp; XEM THÔNG SỐ</button>
           </div>
 
-          <div class="vf-hero-callout" style="text-align:right;">
-            <div class="vf-hero-callout-row" style="justify-content:flex-end;">
+          <div class="vf-hero-card right">
+            <div class="vf-hero-card-meta">
               <div>
                 <div class="vf-hero-model-script">RASAD</div>
-                <div class="vf-hero-model-sub">Khai phóng bản lĩnh · Làm chủ hành trình 100 km/h</div>
+                <div class="vf-hero-model-sub">Maxi-scooter 100 km/h · ABS 2 kênh</div>
               </div>
               <div class="vf-hero-price-pill">
-                <span>Giá chỉ từ</span>
-                <strong>65.900.000 VNĐ*</strong>
+                <span>Giá niêm yết</span>
+                <strong>65.900.000 đ</strong>
               </div>
             </div>
-            <button type="button" class="vf-btn vf-btn-outline" style="background:rgba(255,255,255,0.12);color:#FFFFFF;border-color:rgba(255,255,255,0.55);" data-hero-open="rasad-2pin">Xem thông số Rasad</button>
+            <button type="button" class="vf-btn vf-btn-outline vf-hero-btn-ghost" data-hero-open="rasad-2pin">Xem thông số Rasad</button>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Slide 2: Kinet - Kyo - Viper + Quang Vinh 7 Promo -->
-    <div class="vf-slide" data-slide-idx="1" style="background-image:url('assets/images/hero-slide-2.jpg');">
+    <!-- Slide 2: EVO GRAND II Studio Showcase -->
+    <div class="vf-slide vf-slide-light" data-slide-idx="1" style="background-image:url('assets/images/hero-slide-3.jpg');">
+      <div class="vf-slide-content">
+        <div class="vf-hero-top">
+          <h2 class="vf-hero-headline dark">TIỆN LỢI HƠN. TINH TẾ HƠN.</h2>
+          <div class="vf-hero-subhead dark">VinFast Evo Grand II · Động cơ 2.250W · Đi tới 262 km (2 pin) · Bảo hành xe 6 năm, pin 8 năm</div>
+        </div>
+        <div class="vf-hero-split-grid">
+          <div class="vf-hero-card light-glass">
+            <div class="vf-hero-card-meta">
+              <div>
+                <div class="vf-hero-model-script dark">EVO GRAND II</div>
+                <div class="vf-hero-model-sub dark">Cốp 35L · Chống nước IP67</div>
+              </div>
+              <div class="vf-hero-price-pill blue">
+                <span>Giá kèm 1 Pin</span>
+                <strong>22.900.000 đ</strong>
+              </div>
+            </div>
+            <button type="button" class="vf-hero-cta" data-hero-open="evo-grand-ii">XEM CHI TIẾT EVO GRAND II</button>
+          </div>
+
+          <div class="vf-hero-card light-glass right">
+            <div class="vf-hero-card-meta">
+              <div>
+                <div class="vf-hero-model-script dark">QUANG VINH 7</div>
+                <div class="vf-hero-model-sub dark">Tặng Bếp từ Sunhouse &amp; Thẻ VIP 3 năm</div>
+              </div>
+              <div class="vf-hero-price-pill blue">
+                <span>Tư vấn Vũ Thư</span>
+                <strong>0329.734.916</strong>
+              </div>
+            </div>
+            <a href="#bang-gia-qv7" class="vf-btn vf-btn-outline">Xem bảng giá 31 xe</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3: Kinet - Kyo - Viper Battery Swap Trio -->
+    <div class="vf-slide" data-slide-idx="2" style="background-image:url('assets/images/hero-slide-2.jpg');">
       <div class="vf-slide-scrim"></div>
       <div class="vf-slide-content">
-        <div>
-          <h2 class="vf-hero-headline">BỘ BA ĐỔI PIN V-GREEN 2026 — SẴN XE TẠI VŨ THƯ</h2>
-          <div class="vf-hero-subhead">Kinet 90 km/h · Kyo Auto Hold · Viper đổi pin dưới 2 phút · Tặng Bếp Từ Sunhouse + Thẻ VIP 3 Năm</div>
+        <div class="vf-hero-top">
+          <h2 class="vf-hero-headline">BỘ BA ĐỔI PIN V-GREEN 2026</h2>
+          <div class="vf-hero-subhead">Kinet 90 km/h · Kyo Auto Hold · Viper đổi pin dưới 2 phút · Sẵn xe giao ngay tại Vũ Thư</div>
         </div>
-        <div class="vf-hero-bottom">
-          <div class="vf-hero-callout">
-            <div class="vf-hero-callout-row">
+        <div class="vf-hero-split-grid">
+          <div class="vf-hero-card">
+            <div class="vf-hero-card-meta">
               <div>
                 <div class="vf-hero-model-script">KINET · KYO · VIPER</div>
-                <div class="vf-hero-model-sub">Đổi pin siêu nhanh tại trạm V-Green · Chuẩn kháng nước IP67</div>
+                <div class="vf-hero-model-sub">Hỗ trợ đổi pin nhanh tại trạm V-Green</div>
               </div>
               <div class="vf-hero-price-pill">
                 <span>Thuê pin chỉ từ</span>
-                <strong>25.000.000 VNĐ*</strong>
+                <strong>25.000.000 đ</strong>
               </div>
             </div>
-            <a href="#san-khau-xe" class="vf-hero-cta" style="display:inline-block;">KHÁM PHÁ 31 PHIÊN BẢN</a>
+            <a href="#san-khau-xe" class="vf-hero-cta">KHÁM PHÁ 31 PHIÊN BẢN</a>
           </div>
 
-          <div class="vf-hero-callout" style="text-align:right;">
-            <div class="vf-hero-price-pill">
-              <span>Showroom VinFast Quang Vinh 7 · Minh Tú</span>
-              <strong>Hotline: 0329.734.916 - 0886.838.194</strong>
+          <div class="vf-hero-card right">
+            <div class="vf-hero-card-meta">
+              <div>
+                <div class="vf-hero-model-script">MINH TÚ · QV7</div>
+                <div class="vf-hero-model-sub">33/2 Minh Tân 2, Vũ Thư · 07:00-20:30</div>
+              </div>
+              <div class="vf-hero-price-pill">
+                <span>Hotline / Zalo</span>
+                <strong>0329.734.916</strong>
+              </div>
             </div>
+            <a href="#showroom-vu-thu" class="vf-btn vf-btn-outline vf-hero-btn-ghost">Đăng ký lái thử miễn phí</a>
           </div>
         </div>
       </div>
@@ -146,16 +215,17 @@
     <div class="vf-hero-dots">
       <button type="button" class="vf-hero-dot active" data-slide-dot="0" aria-label="Slide 1"></button>
       <button type="button" class="vf-hero-dot" data-slide-dot="1" aria-label="Slide 2"></button>
+      <button type="button" class="vf-hero-dot" data-slide-dot="2" aria-label="Slide 3"></button>
     </div>
   </section>
 
-  <!-- SIGNATURE VINFAST 3-TIER STAGE CAROUSEL (EXACT MATCH TO SCREENSHOT 2!) -->
+  <!-- 3. SIGNATURE VINFAST ELECTRIC MOTORBIKE STAGE -->
   <section id="san-khau-xe" class="vf-stage-section">
     <div class="vf-tier-wrap">
       <div class="vf-tier-tabs" id="tierTabs">
         <button type="button" class="vf-tier-btn" data-tier="cao-cap">Cao cấp</button>
-        <button type="button" class="vf-tier-btn" data-tier="trung-cap">Trung cấp</button>
-        <button type="button" class="vf-tier-btn active" data-tier="pho-thong">Phổ thông</button>
+        <button type="button" class="vf-tier-btn active" data-tier="trung-cap">Trung cấp</button>
+        <button type="button" class="vf-tier-btn" data-tier="pho-thong">Phổ thông</button>
       </div>
     </div>
 
@@ -163,83 +233,94 @@
       <div class="vf-model-ribbon" id="modelRibbon"></div>
     </div>
 
-    <div class="vf-variant-bar" id="variantBar"></div>
-
     <div class="vf-stage-canvas">
       <div class="vf-stage-inner">
         <button type="button" class="vf-stage-arrow prev" id="stagePrevBtn" aria-label="Xe trước">&lsaquo;</button>
-        <img id="stageMainImg" class="vf-stage-img" src="assets/images/evo-grand-black.webp" alt="Xe máy điện VinFast">
+        <img id="stageMainImg" class="vf-stage-img" src="assets/images/evo-max-red.webp" alt="Xe máy điện VinFast">
         <button type="button" class="vf-stage-arrow next" id="stageNextBtn" aria-label="Xe tiếp theo">&rsaquo;</button>
+      </div>
+      <!-- Inline VinFast-Style Color Swatches + Pin Option Switcher -->
+      <div class="vf-stage-controls-row">
+        <div class="vf-stage-colors" id="stageColorBar"></div>
+        <div class="vf-variant-bar" id="variantBar"></div>
       </div>
     </div>
 
     <div class="vf-stage-footer">
       <div class="vf-stage-metrics">
         <div>
-          <div class="vf-stage-metric-val"><span id="stageSpeedNum" style="font-size:30px;font-weight:500;color:#111827;margin:0;">48</span><span>km/h</span></div>
+          <div class="vf-stage-metric-val"><span id="stageSpeedNum">70</span><span>km/h</span></div>
           <div class="vf-stage-metric-lbl">Tốc độ tối đa</div>
         </div>
         <div>
-          <div class="vf-stage-metric-val"><span id="stageRangeNum" style="font-size:30px;font-weight:500;color:#111827;margin:0;">134</span><span>km/lần sạc</span></div>
+          <div class="vf-stage-metric-val"><span id="stageRangeNum">262</span><span>km/lần sạc</span></div>
           <div class="vf-stage-metric-lbl" id="stageRangeSub">Quãng đường 1 lần sạc</div>
         </div>
         <div>
-          <div class="vf-stage-metric-val"><span id="stageTrunkNum" style="font-size:30px;font-weight:500;color:#111827;margin:0;">35</span><span>lít</span></div>
-          <div class="vf-stage-metric-lbl">Cốp xe</div>
+          <div class="vf-stage-metric-val"><span id="stagePowerNum">2.250</span><span>W</span></div>
+          <div class="vf-stage-metric-lbl" id="stagePowerSub">Công suất tối đa</div>
         </div>
       </div>
 
       <div class="vf-stage-cta-group">
-        <div class="vf-price-chip">
-          <div class="vf-price-chip-top">
+        <div class="vf-price-block">
+          <div class="vf-price-pill">
             <span class="vf-price-dot"></span>
-            <span id="stagePriceListed">Giá niêm yết 14,5 triệu đồng</span>
+            <span id="stagePriceListed">Giá niêm yết 22,9 triệu đồng</span>
           </div>
-          <div class="vf-price-chip-sub" id="stagePriceOnRoad">Bao tên tuyến tỉnh Vũ Thư: 15.500.000 đ</div>
+          <div class="vf-price-onroad" id="stagePriceOnRoad">Bao tên tuyến tỉnh Vũ Thư: 24.100.000 đ</div>
         </div>
         <button type="button" class="vf-btn vf-btn-blue vf-detail-cta" id="stageDetailBtn">Xem chi tiết</button>
       </div>
     </div>
   </section>
 
-  <!-- FULL 31-MODEL OFFICIAL QUANG VINH 7 PRICE TABLE -->
+  <!-- 4. VINFAST-STYLE FILTERABLE CATALOG GRID + REGION PRICE TABLE -->
   <section id="bang-gia-qv7" class="vf-section vf-section-soft">
     <div class="container">
-      <div class="vf-sec-head">
-        <div>
-          <div class="vf-sec-eyebrow">Bảng Giá Đóng Dấu VinFast Quang Vinh 7 · Áp Dụng 14/12 - 18/12/2026</div>
-          <h2 class="vf-sec-title">Tra Cứu Nhanh Toàn Bộ 31 Phiên Bản &amp; So Sánh Thông Số</h2>
-          <p class="vf-sec-sub">Chuyển khu vực đăng ký để xem đúng Giá Bao Tên. Bấm vào bất kỳ mẫu xe nào để xem bộ ảnh chi tiết, chọn màu và bảng 22 thông số kỹ thuật.</p>
+      <div class="vf-sec-head centered">
+        <h2 class="vf-sec-title">Linh hoạt phân khúc - Đa dạng nhu cầu</h2>
+        <p class="vf-sec-sub">Đầy đủ 31 phiên bản xe máy điện VinFast chính hãng đang phân phối tại VinFast Quang Vinh 7 - Vũ Thư. Chọn khu vực đăng ký để xem đúng Giá Bao Tên.</p>
+      </div>
+
+      <!-- Segment Pills + Region + View Mode -->
+      <div class="vf-catalog-bar">
+        <div class="vf-seg-pills" id="catalogSegPills">
+          <button type="button" class="vf-seg-pill active" data-seg="all">Tất cả (31)</button>
+          <button type="button" class="vf-seg-pill" data-seg="no-license">Không bằng lái (11)</button>
+          <button type="button" class="vf-seg-pill" data-seg="a1">Có bằng A1 (20)</button>
+          <button type="button" class="vf-seg-pill" data-seg="doi-pin">Đổi pin V-Green</button>
+          <button type="button" class="vf-seg-pill" data-seg="thue-pin">Thuê pin giá mềm</button>
         </div>
-        <div class="region-bar" id="regionSwitcher">
-          <button type="button" class="region-btn active" data-region="tinh">Tuyến tỉnh (Vũ Thư)</button>
-          <button type="button" class="region-btn" data-region="hp">Hải Phòng</button>
-          <button type="button" class="region-btn" data-region="hn">Hà Nội</button>
+
+        <div class="vf-catalog-right">
+          <div class="region-bar" id="regionSwitcher">
+            <button type="button" class="region-btn active" data-region="tinh">Tuyến tỉnh (Vũ Thư)</button>
+            <button type="button" class="region-btn" data-region="hp">Hải Phòng</button>
+            <button type="button" class="region-btn" data-region="hn">Hà Nội</button>
+          </div>
         </div>
       </div>
 
       <div class="table-toolbar">
-        <input type="text" id="tableSearch" class="input-control" placeholder="Tìm nhanh theo tên xe (Amio, Zgoo, Flazz, Evo, Feliz, Kyo, Viper, Kinet, Sadie, Rasad)..." autocomplete="off">
-        <select id="tableLicense" class="input-control">
-          <option value="all">Bằng lái: Tất cả (31 phiên bản)</option>
-          <option value="no">I. Không cần bằng lái (11)</option>
-          <option value="yes">II. Có bằng lái A1 (20)</option>
-        </select>
-        <select id="tablePin" class="input-control">
-          <option value="all">Hình thức Pin: Tất cả</option>
-          <option value="kem-pin">Mua đứt kèm Pin LFP</option>
-          <option value="thue-pin">Thuê Pin (giá vào thấp)</option>
-          <option value="doi-pin">Hỗ trợ Đổi pin V-Green</option>
-        </select>
+        <input type="text" id="tableSearch" class="input-control" placeholder="Tìm kiếm nhanh theo tên xe (Amio, Zgoo, Flazz, Evo, Feliz, Kyo, Viper, Kinet, Sadie, Rasad)..." autocomplete="off">
         <select id="tableSort" class="input-control">
-          <option value="default">Thứ tự Bảng giá QV7</option>
-          <option value="price-asc">Giá: Thấp đến Cao</option>
-          <option value="price-desc">Giá: Cao đến Thấp</option>
+          <option value="default">Thứ tự Bảng giá Quang Vinh 7</option>
+          <option value="price-asc">Giá từ: Thấp đến Cao</option>
+          <option value="price-desc">Giá từ: Cao đến Thấp</option>
           <option value="speed-desc">Tốc độ cao nhất</option>
         </select>
+        <div class="view-toggle" id="viewToggle">
+          <button type="button" class="view-btn active" data-view="grid">Dạng thẻ showroom</button>
+          <button type="button" class="view-btn" data-view="table">Bảng giá 31 dòng</button>
+        </div>
       </div>
 
-      <div class="price-table-card">
+      <!-- 4-COLUMN VINFAST PRODUCT GRID (DEFAULT) -->
+      <div id="qvProductGrid" class="qv-product-grid"></div>
+
+      <!-- COMPACT 31-ROW REGIONAL PRICE MATRIX (TOGGLEABLE) -->
+      <div id="priceTableCard" class="price-table-card" style="display:none;">
         <div class="price-table-scroll">
           <table class="qv-table">
             <thead>
@@ -258,88 +339,79 @@
           </table>
         </div>
       </div>
-
-      <!-- MOBILE CARD LIST FOR 31 MODELS (SHOWN ON PHONE SCREENS) -->
-      <div id="qvMobileCards" class="qv-mobile-cards"></div>
     </div>
   </section>
 
-  <!-- EXCLUSIVE PROMOTIONS QUANG VINH 7 -->
-  <section id="uu-dai-qv7" class="vf-section">
+  <!-- 5. AFTER-SALES & WARRANTY PHOTO SHOWCASE ("ĐỒNG HÀNH DÀI LÂU") -->
+  <section id="hau-mai-qv7" class="vf-section">
     <div class="container">
-      <div class="vf-sec-head">
-        <div>
-          <div class="vf-sec-eyebrow">Chính Sách Khuyến Mại Độc Quyền 2026</div>
-          <h2 class="vf-sec-title">Đặc Quyền Chỉ Có Khi Mua Xe Tại VinFast Quang Vinh 7</h2>
+      <div class="vf-sec-head centered">
+        <h2 class="vf-sec-title">Đồng hành dài lâu - An tâm mọi cung đường</h2>
+        <p class="vf-sec-sub">Từ chính sách bảo hành chính hãng 6-8 năm đến trọn bộ 8 đặc quyền độc quyền chỉ có tại Showroom VinFast Quang Vinh 7.</p>
+        <div class="vf-policy-pills">
+          <a href="#bang-gia-qv7" class="vf-policy-pill">Quà tặng Bếp từ Sunhouse &amp; Mũ BH QV</a>
+          <a href="#showroom-vu-thu" class="vf-policy-pill">Thẻ VIP Bảo dưỡng 3 năm · Cứu hộ 1 năm</a>
         </div>
       </div>
-      <div class="promo-grid">
-        <div class="promo-card">
-          <div class="tag">Quà tặng trao tay (6 món)</div>
-          <h3>Bếp Từ Sunhouse + Mũ BH QV</h3>
-          <p>Nhận ngay 01 Bếp từ Sunhouse, 01 Mũ bảo hiểm Quang Vinh, 01 Thảm để chân, 01 Móc khóa và Gói TTTC 6 tháng.</p>
-        </div>
-        <div class="promo-card">
-          <div class="tag">Trị giá 1.200.000 đ</div>
-          <h3>Thẻ VIP Bảo Dưỡng 3 Năm</h3>
-          <p>Tặng 01 Thẻ VIP bảo dưỡng miễn phí suốt 3 năm tại hệ thống xưởng dịch vụ chuẩn 5S của Quang Vinh.</p>
-        </div>
-        <div class="promo-card">
-          <div class="tag">Trị giá 1.000.000 đ</div>
-          <h3>Cứu Hộ 1 Năm Không Giới Hạn</h3>
-          <p>Cứu hộ xe miễn phí 1 năm không giới hạn số lần trong bán kính 10 km — phụ huynh &amp; học sinh an tâm tuyệt đối.</p>
-        </div>
-        <div class="promo-card">
-          <div class="tag">50% - Tối đa 20 triệu</div>
-          <h3>Thỏa Thuận Hỗ Trợ Mất Xe</h3>
-          <p>Hỗ trợ mất xe lên đến 50% giá trị xe và tối đa 20.000.000 đ theo chính sách thỏa thuận chính thức của Quang Vinh.</p>
-        </div>
+
+      <div class="vf-photo-trio">
+        <article class="vf-tall-card" style="background-image:url('assets/images/showroom-front.jpg');">
+          <div class="vf-tall-overlay">
+            <span class="vf-tall-badge">Chính hãng VinFast · QV7</span>
+            <h3>Bảo hành xe 6 năm · Pin LFP 8 năm</h3>
+            <p>Không giới hạn số km, thu xăng đổi điện ưu đãi lên tới 6 triệu đồng/xe cùng combo 8 quà tặng trao tay.</p>
+          </div>
+        </article>
+
+        <article class="vf-tall-card" style="background-image:url('assets/images/showroom-service.jpg');">
+          <div class="vf-tall-overlay">
+            <span class="vf-tall-badge">Xưởng dịch vụ chuẩn 5S</span>
+            <h3>Thẻ VIP bảo dưỡng miễn phí 3 năm</h3>
+            <p>Trị giá 1.200.000 đ — kiểm tra, căn chỉnh và chăm sóc xe định kỳ ngay tại Khu Dịch Vụ Quang Vinh 7.</p>
+          </div>
+        </article>
+
+        <article class="vf-tall-card" style="background-image:url('assets/images/showroom-reception.jpg');">
+          <div class="vf-tall-overlay">
+            <span class="vf-tall-badge">An tâm tuyệt đối</span>
+            <h3>Cứu hộ 1 năm &amp; Hỗ trợ mất xe 50%</h3>
+            <p>Cứu hộ miễn phí bán kính 10 km (1.000.000 đ) và thỏa thuận hỗ trợ mất xe tới 50% giá trị (tối đa 20 triệu).</p>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- 3-WAY COST COMPARISON -->
-  <section id="so-sanh-chi-phi" class="vf-section vf-section-soft">
+  <!-- 6. GREEN COST COMPARISON & CALCULATORS ("MÃNH LIỆT VÌ TƯƠNG LAI XANH") -->
+  <section id="so-sanh-chi-phi" class="vf-section vf-section-manifesto">
     <div class="container">
-      <div class="vf-sec-head">
-        <div>
-          <div class="vf-sec-eyebrow">Bài Toán Chi Phí Thực Tế — Chuẩn Quang Vinh 7</div>
-          <h2 class="vf-sec-title">Vì Sao Chuyển Sang Xe Máy Điện VinFast Tiết Kiệm 57,6 Triệu Sau 8 Năm?</h2>
-        </div>
+      <div class="vf-sec-head centered">
+        <h2 class="vf-sec-title">Mãnh liệt vì tương lai xanh</h2>
+        <p class="vf-sec-sub">Đi làm 20 km/ngày bằng xe máy điện VinFast chỉ tốn 9.000 đ/100 km — tiết kiệm tới 57,6 triệu đồng sau 8 năm so với xe máy xăng.</p>
       </div>
+
       <div class="cost-grid">
         <div class="cost-card winner">
-          <div class="qv-tag-a1" style="margin-bottom:8px;">Tiết kiệm số 1 · Bảo hành 6 - 8 năm</div>
+          <div class="cost-badge blue">Tiết kiệm số 1 · Bảo hành 6 - 8 năm</div>
           <h3>Xe Máy Điện VinFast</h3>
           <div class="cost-num">9.000 đ / 100 km</div>
-          <p>Đi trung bình 20 km/ngày (7.200 km/năm) trong 8 năm tiết kiệm khoảng <strong>57.600.000 đ</strong> so với xe xăng. Bảo hành xe 6 năm, pin LFP 8 năm; nâng cấp bán lại giữ tối thiểu <strong>60% giá trị ban đầu</strong>.</p>
+          <p>Đi trung bình 20 km/ngày trong 8 năm tiết kiệm khoảng <strong>57.600.000 đ</strong> so với xe xăng. Pin LFP an toàn, giữ giá tốt.</p>
         </div>
         <div class="cost-card">
-          <div class="qv-tag-nolicense" style="background:#FEE2E2;color:#B91C1C;margin-bottom:8px;">Tốn gấp 6,6 lần</div>
+          <div class="cost-badge red">Tốn gấp 6,6 lần</div>
           <h3>Xe Máy Xăng Phổ Thông</h3>
           <div class="cost-num">60.000 đ / 100 km</div>
-          <p>Bao gồm xăng + thay dầu máy + dầu láp + nước mát + lọc gió + dây đai + bi côn + đĩa bát côn. Mỗi năm chạy 7.200 km tốn hàng triệu đồng tiền nhiên liệu và bảo dưỡng.</p>
+          <p>Chi phí xăng cộng dồn thay dầu máy, dầu láp, lọc gió, bi côn và bảo dưỡng định kỳ tốn hàng triệu đồng mỗi năm.</p>
         </div>
         <div class="cost-card">
-          <div class="qv-tag-nolicense" style="background:#FEF3C7;color:#B45309;margin-bottom:8px;">Nhanh xuống cấp · Hay hỏng vặt</div>
-          <h3>Xe Điện Hãng Khác</h3>
+          <div class="cost-badge amber">Nhanh xuống cấp</div>
+          <h3>Xe Điện Ắc-quy Phổ Thông</h3>
           <div class="cost-num">20.500 đ / 100 km</div>
-          <p>Ắc-quy chỉ bảo hành 1 - 2 năm, thay 1 bộ ắc-quy tốn <strong>3,5 triệu</strong> (tuổi thọ ~10.000 km). Linh kiện kém nhanh rung giật, sơn phai màu, giảm xóc và động cơ hay hỏng vặt.</p>
+          <p>Ắc-quy bảo hành ngắn, thay mỗi bộ ~3,5 triệu đồng sau ~10.000 km; khung vỏ và động cơ nhanh xuống cấp.</p>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- CALCULATORS -->
-  <section id="tinh-tra-gop" class="vf-section">
-    <div class="container">
-      <div class="vf-sec-head">
-        <div>
-          <div class="vf-sec-eyebrow">Hỗ Trợ Tài Chính Minh Bạch</div>
-          <h2 class="vf-sec-title">Tính Trả Góp Theo Giá Bao Tên &amp; Tiết Kiệm Hàng Tháng</h2>
-        </div>
-      </div>
-      <div class="calc-grid">
+      <div id="tinh-tra-gop" class="calc-grid" style="margin-top:28px;">
         <div class="calc-card">
           <h3>Dự Tính Mua Xe Trả Góp (Theo Giá Bao Tên Tuyến Tỉnh)</h3>
           <p class="lead">Thủ tục chỉ cần CCCD gắn chip, duyệt hồ sơ trong 15 phút nhận xe ngay tại Vũ Thư.</p>
@@ -381,7 +453,7 @@
 
         <div class="calc-card">
           <h3>Tính Tiền Tiết Kiệm Theo Quãng Đường Đi Hàng Ngày</h3>
-          <p class="lead">So sánh chuẩn Quang Vinh 7: <strong>VinFast 9.000 đ/100 km</strong> vs <strong>Xe xăng 60.000 đ/100 km</strong>.</p>
+          <p class="lead">Đối chiếu trực tiếp: <strong>VinFast 9.000 đ/100 km</strong> vs <strong>Xe xăng 60.000 đ/100 km</strong>.</p>
           <div class="form-row">
             <label for="kmPerDayRange">Quãng đường đi mỗi ngày <strong id="kmPerDayLabel" style="color:var(--vf-blue);">20 km/ngày</strong></label>
             <input type="range" id="kmPerDayRange" min="10" max="80" step="5" value="20" style="width:100%;">
@@ -406,35 +478,148 @@
     </div>
   </section>
 
-  <!-- SHOWROOM, MAP & TEST RIDE FORM -->
+  <!-- 7. COMPREHENSIVE ECOSYSTEM ("HỆ SINH THÁI TOÀN DIỆN") -->
+  <section id="he-sinh-thai-qv7" class="vf-section">
+    <div class="container">
+      <div class="vf-eco-split">
+        <div class="vf-eco-left">
+          <h2 class="vf-sec-title" style="text-align:left;">Hệ sinh thái toàn diện</h2>
+          <p class="vf-sec-sub" style="text-align:left;margin-bottom:28px;">Từ showroom trải nghiệm lái thử tại Khu Minh Tân đến trạm đổi pin V-Green và xưởng bảo dưỡng 5S chính hãng.</p>
+
+          <div class="vf-eco-pillars">
+            <div class="vf-eco-pillar">
+              <div class="vf-eco-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+              </div>
+              <div>
+                <strong>Mua xe thuận tiện</strong>
+                <span>Đủ 31 phiên bản có sẵn xe, bảng giá bao tên theo khu vực, hỗ trợ trả góp CCCD 15 phút và giao xe tận nhà.</span>
+              </div>
+            </div>
+
+            <div class="vf-eco-pillar">
+              <div class="vf-eco-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+              </div>
+              <div>
+                <strong>An tâm hậu mãi</strong>
+                <span>Khu Dịch Vụ 5S với bàn nâng, máy ra vào lốp, kho phụ tùng chính hãng và cứu hộ tận nơi bán kính 10 km.</span>
+              </div>
+            </div>
+
+            <div class="vf-eco-pillar">
+              <div class="vf-eco-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+              </div>
+              <div>
+                <strong>Nạp năng lượng dễ dàng</strong>
+                <span>Kết nối hệ sinh thái 155.000+ cổng sạc &amp; tủ đổi pin V-Green toàn quốc — đổi pin dưới 2 phút ngay tại Vũ Thư.</span>
+              </div>
+            </div>
+          </div>
+
+          <a href="#showroom-vu-thu" class="vf-btn vf-btn-blue" style="margin-top:26px;padding:13px 28px;">Tìm đường đến Showroom Vũ Thư</a>
+        </div>
+
+        <div class="vf-eco-photo">
+          <img src="assets/images/showroom-lounge.jpg" alt="Không gian tiếp khách Showroom VinFast Quang Vinh 7 Vũ Thư" loading="lazy">
+        </div>
+      </div>
+
+      <!-- 8. BUYING TOOLS 5-TILE BAR ("MUA XE DỄ DÀNG HƠN") -->
+      <div class="vf-tools-wrap">
+        <div class="vf-sec-head centered" style="margin-bottom:28px;">
+          <h2 class="vf-sec-title">Mua xe dễ dàng hơn</h2>
+          <p class="vf-sec-sub">Khám phá các công cụ hỗ trợ tính giá bao tên, trả góp và đặt lịch trải nghiệm ngay tại nhà.</p>
+        </div>
+        <div class="vf-tools-grid">
+          <a href="#showroom-vu-thu" class="vf-tool-tile">
+            <span class="vf-tool-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg></span>
+            <strong>Đăng ký lái thử</strong>
+          </a>
+          <a href="#bang-gia-qv7" class="vf-tool-tile">
+            <span class="vf-tool-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg></span>
+            <strong>So sánh xe</strong>
+          </a>
+          <a href="#bang-gia-qv7" class="vf-tool-tile">
+            <span class="vf-tool-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 1v22"></path><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></span>
+            <strong>Dự toán lăn bánh</strong>
+          </a>
+          <a href="#tinh-tra-gop" class="vf-tool-tile">
+            <span class="vf-tool-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></span>
+            <strong>Chi phí xăng vs điện</strong>
+          </a>
+          <a href="#tinh-tra-gop" class="vf-tool-tile">
+            <span class="vf-tool-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg></span>
+            <strong>Dự toán trả góp</strong>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. FAQ ACCORDION (OBJECT-CLEARING QUESTIONS ABOVE LEAD FORM) -->
+  <section class="vf-section vf-section-soft" style="padding-bottom:28px;">
+    <div class="container">
+      <div class="vf-sec-head centered">
+        <h2 class="vf-sec-title">Câu hỏi thường gặp</h2>
+        <p class="vf-sec-sub">Giải đáp nhanh về giá kèm pin/thuê pin, bằng lái học sinh, trả góp và đăng ký biển số tại Vũ Thư.</p>
+      </div>
+      <div class="vf-faq-list" id="faqAccordion">
+        <div class="vf-faq-item open">
+          <button type="button" class="vf-faq-q">1. Giá niêm yết trên website đã bao gồm Pin và thuế VAT chưa?</button>
+          <div class="vf-faq-a">Tất cả giá niêm yết trong bảng giá 31 phiên bản của VinFast Quang Vinh 7 đã bao gồm thuế VAT. Với các mẫu ghi "Mua Pin / Kèm Pin", giá đã bao gồm trọn bộ xe + Pin LFP chính hãng. Với các mẫu ghi "Thuê Pin", giá giảm sâu chi phí ban đầu để khách hàng đóng thuê bao linh hoạt hàng tháng hoặc đổi pin V-Green.</div>
+        </div>
+        <div class="vf-faq-item">
+          <button type="button" class="vf-faq-q">2. Học sinh cấp 2, cấp 3 đi những dòng xe nào không cần bằng lái?</button>
+          <div class="vf-faq-a">Nhóm I gồm 11 phiên bản (Amio Bàn Đạp, Amios, Amios2, Zgoo, Flazz, Flazz Max, Evo Grandlite, Evo Lite) đều giới hạn tốc độ an toàn dưới 50 km/h và hoàn toàn không yêu cầu bằng lái xe hạng A1.</div>
+        </div>
+        <div class="vf-faq-item">
+          <button type="button" class="vf-faq-q">3. Giá bao tên tuyến tỉnh Vũ Thư gồm những khoản gì?</button>
+          <div class="vf-faq-a">Giá bao tên tuyến tỉnh (Vũ Thư) là giá lăn bánh hoàn thiện gồm giá xe, lệ phí trước bạ và chi phí dịch vụ đăng ký ra biển số chính chủ. Khách hàng nhận xe kèm trọn bộ 8 quà tặng (Bếp từ Sunhouse, Mũ bảo hiểm Quang Vinh, Thẻ VIP bảo dưỡng 3 năm, Cứu hộ 1 năm, Hỗ trợ mất xe 50%).</div>
+        </div>
+        <div class="vf-faq-item">
+          <button type="button" class="vf-faq-q">4. Mua xe trả góp tại Vũ Thư cần chuẩn bị giấy tờ gì?</button>
+          <div class="vf-faq-a">Khách hàng từ 18 tuổi trở lên chỉ cần mang theo CCCD gắn chip bản gốc, trả trước từ 20% - 30% giá trị xe. Thời gian xét duyệt nhanh trong khoảng 15 phút là nhận xe đi ngay trong ngày.</div>
+        </div>
+        <div class="vf-faq-item">
+          <button type="button" class="vf-faq-q">5. Chính sách bảo hành và hỗ trợ kỹ thuật sau bán hàng như thế nào?</button>
+          <div class="vf-faq-a">Xe máy điện VinFast trang bị Pin LFP được bảo hành chính hãng lên tới 6 năm cho xe và 8 năm cho pin (tùy phiên bản theo chính sách hãng), cộng thêm Thẻ VIP bảo dưỡng miễn phí 3 năm và cứu hộ tận nơi bán kính 10 km tại Showroom VinFast Quang Vinh 7 - Vũ Thư.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. SHOWROOM, GOOGLE MAPS & CONSULTATION LEAD FORM -->
   <section id="showroom-vu-thu" class="vf-section vf-section-soft">
     <div class="container">
       <div class="vf-sec-head">
         <div>
           <div class="vf-sec-eyebrow">Showroom Ủy Quyền Chính Hãng</div>
-          <h2 class="vf-sec-title">VinFast Quang Vinh 7 — Khu Minh Tân, Vũ Thư</h2>
+          <h2 class="vf-sec-title">VinFast Quang Vinh 7 — 33/2 khu Minh Tân 2, Vũ Thư</h2>
         </div>
       </div>
       <div class="contact-grid">
         <div class="showroom-box">
           <h3>Công Ty TNHH Kinh Doanh Dịch Vụ Quang Vinh</h3>
-          <p style="color:#CBD5E1;font-size:13.5px;">Mã số doanh nghiệp: 1001012641 · Trưng bày đầy đủ các dòng xe máy điện VinFast chính hãng, xưởng bảo hành 5S và dịch vụ đăng ký trọn gói.</p>
+          <p style="color:#CBD5E1;font-size:13.5px;">Mã số doanh nghiệp: 1001012641 · Trưng bày đủ 31 phiên bản xe máy điện VinFast, xưởng bảo hành 5S, kho phụ tùng chính hãng và dịch vụ đăng ký trọn gói.</p>
           <ul class="showroom-list">
-            <li><strong>Địa chỉ Showroom</strong>Khu Minh Tân, xã Vũ Thư (Thị trấn Vũ Thư cũ), trục Quốc lộ 10</li>
-            <li><strong>Hotline &amp; Zalo Tư Vấn 24/7</strong>0329.734.916 - 0886.838.194 (Phụ trách: Minh Tú)</li>
-            <li><strong>Giờ làm việc</strong>07:30 - 20:00 (Thứ 2 đến Chủ Nhật)</li>
+            <li><strong>Địa chỉ Showroom</strong>33/2 khu Minh Tân 2, xã Vũ Thư, tỉnh Hưng Yên (Thị trấn Vũ Thư cũ)</li>
+            <li><strong>Hotline Phụ Trách &amp; Zalo 24/7</strong>0329.734.916 - 0886.838.194 (Cửa hàng trưởng: Minh Tú) · SĐT Cửa hàng: 0372.116.288</li>
+            <li><strong>Giờ làm việc</strong>07:00 - 20:30 (Tất cả các ngày Thứ 2 đến Chủ Nhật)</li>
           </ul>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
             <a href="tel:0329734916" class="vf-btn vf-btn-blue vf-btn-sm">Gọi 0329.734.916</a>
             <a href="tel:0886838194" class="vf-btn vf-btn-outline vf-btn-sm" style="background:rgba(255,255,255,0.1);color:#FFFFFF;border-color:rgba(255,255,255,0.35);">Gọi 0886.838.194</a>
+            <a href="tel:0372116288" class="vf-btn vf-btn-outline vf-btn-sm" style="background:rgba(255,255,255,0.1);color:#FFFFFF;border-color:rgba(255,255,255,0.35);">CH: 0372.116.288</a>
             <a href="https://zalo.me/0329734916" target="_blank" rel="noopener" class="vf-btn vf-btn-zalo vf-btn-sm">Nhắn Zalo Báo Giá</a>
           </div>
-          <iframe class="map-frame" title="Bản đồ VinFast Quang Vinh 7 Vũ Thư" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=VinFast+Quang+Vinh+7+Vu+Thu+Thai+Binh&t=&z=15&ie=UTF8&iwloc=&output=embed"></iframe>
+          <iframe class="map-frame" title="Bản đồ VinFast Quang Vinh 7 Vũ Thư" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Vinfast+Quang+Vinh+7+-+V%C5%A9+Th%C6%B0,+Khu+Minh+T%C3%A2n,+V%C5%A9+Th%C6%B0,+H%C6%B0ng+Y%C3%AAn&t=&z=16&ie=UTF8&iwloc=&output=embed"></iframe>
         </div>
 
         <div class="lead-card">
-          <h3 style="font-size:20px;font-weight:700;margin-bottom:5px;">Đăng Ký Lái Thử / Nhận Báo Giá Lăn Bánh</h3>
-          <p style="font-size:13px;color:var(--ink-500);margin-bottom:16px;">Lưu thông tin chuẩn mẫu KHTN Quang Vinh (Địa chỉ, SĐT, Loại xe, Thời gian dự định mua) và hỗ trợ xuất Excel (.csv) ngay.</p>
+          <h3 style="font-size:21px;font-weight:600;margin-bottom:5px;color:#0B0B0B;">Đăng Ký Lái Thử / Nhận Báo Giá Lăn Bánh</h3>
+          <p style="font-size:13px;color:var(--ink-500);margin-bottom:16px;">Để lại thông tin để Showroom VinFast Quang Vinh 7 giữ suất quà tặng Bếp từ Sunhouse &amp; Thẻ VIP 3 năm cho bạn.</p>
           <form id="leadForm">
             <div class="form-two">
               <div class="form-row">
@@ -466,7 +651,7 @@
             </div>
             <div class="form-row">
               <label for="leadNote">Ghi chú (Màu xe, mua tiền mặt / trả góp, khu vực đăng ký biển)</label>
-              <textarea id="leadNote" class="input-control" rows="2" placeholder="Ví dụ: Xem màu Trắng sữa, báo giá bao tên tuyến tỉnh..."></textarea>
+              <textarea id="leadNote" class="input-control" rows="2" placeholder="Ví dụ: Xem màu Đỏ tươi, báo giá bao tên tuyến tỉnh..."></textarea>
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
               <button type="submit" class="vf-btn vf-btn-blue">Đăng Ký Lái Thử Ngay</button>
@@ -487,9 +672,9 @@
     <button type="button" id="clearCompareBtn" class="vf-btn vf-btn-outline vf-btn-sm" style="background:transparent;color:#CBD5E1;border-color:rgba(255,255,255,0.3);">Xóa</button>
   </div>
 
-  <!-- SIGNATURE ROUND BLUE FLOATING AI CHAT BUTTON (EXACT VINFAST CORNER ICON) -->
+  <!-- SIGNATURE ROUND BLUE FLOATING AI CHAT BUTTON -->
   <button type="button" id="aiFabBtn" class="vf-ai-fab" aria-label="Mở Trợ lý AI Tư vấn VinFast Quang Vinh 7" title="Trợ lý AI Tư vấn VinFast Quang Vinh 7">
-    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
       <path d="M9 10h6"></path>
       <path d="M9 13h4"></path>
@@ -516,13 +701,13 @@
     </form>
   </div>
 
-  <!-- PRODUCT DETAIL MODAL -->
+  <!-- PRODUCT DETAIL MODAL (PDP STYLE) -->
   <div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
     <div class="modal-dialog">
       <div class="modal-header">
         <div>
           <div id="detailModalSeg" style="font-size:12px;font-weight:700;color:var(--vf-blue);text-transform:uppercase;">Phân khúc</div>
-          <h2 id="detailModalTitle" style="font-size:21px;font-weight:800;">Tên xe</h2>
+          <h2 id="detailModalTitle" style="font-size:21px;font-weight:700;">Tên xe</h2>
         </div>
         <button type="button" id="closeDetailModal" class="modal-close" aria-label="Đóng">&times;</button>
       </div>
@@ -536,7 +721,7 @@
       <div class="modal-header">
         <div>
           <div style="font-size:12px;font-weight:700;color:var(--vf-blue);text-transform:uppercase;">Đối chiếu thông số &amp; giá bao tên</div>
-          <h2 id="compareModalTitle" style="font-size:21px;font-weight:800;">So Sánh Xe Máy Điện VinFast Quang Vinh 7</h2>
+          <h2 id="compareModalTitle" style="font-size:21px;font-weight:700;">So Sánh Xe Máy Điện VinFast Quang Vinh 7</h2>
         </div>
         <button type="button" id="closeCompareModal" class="modal-close" aria-label="Đóng">&times;</button>
       </div>
@@ -544,14 +729,54 @@
     </div>
   </div>
 
-  <!-- FOOTER -->
+  <!-- 11. OFFICIAL LIGHT #F8F8F8 3-COLUMN VINFAST FOOTER -->
   <footer class="vf-footer">
-    <div class="container vf-footer-inner">
+    <div class="container vf-footer-grid">
       <div>
-        <strong>VINFAST QUANG VINH 7 - VŨ THƯ</strong> · Công ty TNHH Kinh doanh Dịch vụ Quang Vinh (MSDN: 1001012641)<br>
-        Địa chỉ: Khu Minh Tân, xã Vũ Thư, trục Quốc lộ 10 · Hotline/Zalo (Minh Tú): 0329.734.916 - 0886.838.194
+        <div class="vf-footer-brand">
+          <svg width="24" height="24" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <path d="M5 7 L14.5 7 L20 26.5 L25.5 7 L35 7 L23.2 35 L16.8 35 Z" fill="#1F2937"/>
+            <path d="M12.5 7 L15.5 7 L20 22.5 L24.5 7 L27.5 7 L21.4 28 L18.6 28 Z" fill="#9CA3AF"/>
+          </svg>
+          <strong>VINFAST QUANG VINH 7 - VŨ THƯ</strong>
+        </div>
+        <p class="vf-footer-legal">
+          <strong>Công ty TNHH Kinh doanh Dịch vụ Quang Vinh</strong><br>
+          Mã số doanh nghiệp: 1001012641<br>
+          Đại diện: Ông Nguyễn Văn Vinh · Showroom: 33/2 khu Minh Tân 2, xã Vũ Thư, tỉnh Hưng Yên
+        </p>
+        <p class="vf-footer-note">Bảng giá niêm yết, phí đăng ký và giá bao tên chuẩn theo thông báo Quang Vinh áp dụng 14/12 - 18/12/2026.</p>
       </div>
-      <div>Bảng giá niêm yết, phí đăng ký và giá bao tên chuẩn theo thông báo Quang Vinh áp dụng 14/12 - 18/12/2026.</div>
+
+      <div class="vf-footer-links">
+        <div class="vf-footer-col-title">Danh mục Showroom</div>
+        <a href="#san-khau-xe">Khám phá xe máy điện</a>
+        <a href="#bang-gia-qv7">Bảng giá 31 phiên bản</a>
+        <a href="#hau-mai-qv7">Chính sách bảo hành &amp; Ưu đãi</a>
+        <a href="#tinh-tra-gop">Dự toán trả góp &amp; Tiết kiệm</a>
+        <a href="#he-sinh-thai-qv7">Hệ sinh thái đổi pin V-Green</a>
+        <a href="#showroom-vu-thu">Liên hệ &amp; Bản đồ chỉ đường</a>
+      </div>
+
+      <div>
+        <div class="vf-footer-col-title">Tổng đài &amp; Tư vấn trực tiếp</div>
+        <div class="vf-footer-hotline">
+          <span>Cửa hàng trưởng (Minh Tú):</span>
+          <a href="tel:0329734916"><strong>0329.734.916 - 0886.838.194</strong></a>
+        </div>
+        <div class="vf-footer-hotline">
+          <span>Số điện thoại Cửa hàng:</span>
+          <a href="tel:0372116288"><strong>0372.116.288</strong></a>
+        </div>
+        <div class="vf-footer-hotline">
+          <span>Giờ mở cửa:</span>
+          <strong>07:00 - 20:30 (Thứ 2 - Chủ Nhật)</strong>
+        </div>
+        <div class="vf-footer-socials">
+          <a href="https://www.facebook.com/profile.php?id=61594592035712" target="_blank" rel="noopener" class="vf-social-btn">Facebook Fanpage</a>
+          <a href="https://zalo.me/0329734916" target="_blank" rel="noopener" class="vf-social-btn blue">Zalo Tư Vấn</a>
+        </div>
+      </div>
     </div>
   </footer>
 
@@ -562,7 +787,7 @@
     <a href="#showroom-vu-thu" class="dock-ride">Đặt Lái Thử</a>
   </div>
 
-  <script src="js/vehicles.js?v=20261217v5"></script>
-  <script src="js/app.js?v=20261217v5"></script>
+  <script src="js/vehicles.js?v=20261217v7"></script>
+  <script src="js/app.js?v=20261217v7"></script>
 </body>
 </html>
