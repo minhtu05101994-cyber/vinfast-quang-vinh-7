@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Ảnh Bìa Facebook - VinFast Quang Vinh 7 - Vũ Thư</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800;900&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1640px;
+    height: 624px;
+    overflow: hidden;
+    font-family: 'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif;
+    background: #041028;
+  }
+
+  .canvas {
+    position: relative;
+    width: 1640px;
+    height: 624px;
+    overflow: hidden;
+    background: #041028;
+  }
+
+  /* Background hero scooters positioned cleanly on the right without clashing with cards */
+  .bg-hero {
+    position: absolute;
+    top: -6px;
+    right: -120px;
+    width: 1120px;
+    height: 642px;
+    object-fit: cover;
+    object-position: 66% 58%;
+    filter: contrast(1.06) saturate(1.12) brightness(1.0);
+  }
+
+  /* Subtle showroom facade texture on far left edge (outside mobile safe zone) */
+  .bg-showroom {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 480px;
+    height: 624px;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0.12;
+    filter: saturate(0.35) contrast(1.1);
+  }
+
+  /* Premium VinFast Sapphire Automotive Gradient Overlay */
+  .overlay-grad {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(94deg,
+        rgba(3, 13, 35, 0.99) 0%,
+        rgba(5, 22, 58, 0.97) 40%,
+        rgba(7, 30, 78, 0.86) 53%,
+        rgba(8, 34, 88, 0.30) 63%,
+        rgba(5, 20, 52, 0.05) 75%,
+        rgba(3, 13, 35, 0.25) 100%),
+      linear-gradient(180deg,
+        rgba(4, 15, 40, 0.38) 0%,
+        rgba(4, 15, 40, 0.0) 26%,
+        rgba(4, 15, 40, 0.0) 74%,
+        rgba(3, 12, 30, 0.65) 100%);
+  }
+
+  .accent-glow {
+    position: absolute;
+    top: -140px;
+    left: 160px;
+    width: 620px;
+    height: 360px;
+    background: radial-gradient(ellipse at center, rgba(20, 100, 244, 0.28) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* Top-right trust pill inside mobile safe zone (x <= 1450) */
+  .top-right-tag {
+    position: absolute;
+    top: 30px;
+    right: 192px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 18px;
+    border-radius: 999px;
+    background: rgba(6, 20, 52, 0.76);
+    border: 1px solid rgba(147, 197, 253, 0.42);
+    backdrop-filter: blur(8px);
+    color: #E2EEFF;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+  }
+  .tag-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #38BDF8;
+    box-shadow: 0 0 10px #38BDF8;
+  }
+
+  /* Main content strictly inside Mobile + Desktop Safe Zone: x: 195..955, y: 42..582 */
+  .content {
+    position: absolute;
+    top: 42px;
+    left: 195px;
+    width: 760px;
+    height: 540px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .brand-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .v-badge {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #1D6BFF, #0B3EA8);
+    border: 1.5px solid rgba(191, 219, 254, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 24px rgba(20, 100, 244, 0.45);
+    flex-shrink: 0;
+  }
+  .eyebrow-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 16px;
+    border-radius: 999px;
+    background: rgba(20, 100, 244, 0.22);
+    border: 1px solid rgba(96, 165, 250, 0.48);
+    color: #BAE6FD;
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+  }
+
+  .headline-block {
+    margin-top: 8px;
+  }
+  .title-main {
+    font-size: 56px;
+    font-weight: 900;
+    line-height: 1.06;
+    letter-spacing: -0.8px;
+    color: #FFFFFF;
+    text-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+  }
+  .title-accent {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 8px;
+  }
+  .loc-badge {
+    display: inline-block;
+    padding: 5px 16px;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #1464F4, #0EA5E9);
+    color: #FFFFFF;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    box-shadow: 0 6px 18px rgba(20, 100, 244, 0.45);
+  }
+  .price-callout {
+    font-size: 22px;
+    font-weight: 800;
+    color: #FCD34D;
+    letter-spacing: 0.2px;
+  }
+  .subtitle {
+    margin-top: 12px;
+    font-size: 19px;
+    font-weight: 600;
+    color: #DBEAFE;
+    line-height: 1.38;
+  }
+
+  /* 3 crisp benefit cards */
+  .offers-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 2px;
+  }
+  .offer-chip {
+    flex: 1;
+    padding: 14px 15px;
+    border-radius: 12px;
+    background: rgba(5, 19, 50, 0.78);
+    border: 1px solid rgba(147, 197, 253, 0.34);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  }
+  .offer-chip-strong {
+    background: linear-gradient(135deg, rgba(180, 95, 8, 0.42), rgba(120, 53, 15, 0.38));
+    border-color: rgba(252, 211, 77, 0.65);
+  }
+  .offer-k {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: #93C5FD;
+    margin-bottom: 5px;
+  }
+  .offer-chip-strong .offer-k {
+    color: #FDE68A;
+  }
+  .offer-v {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #FFFFFF;
+    line-height: 1.28;
+  }
+
+  /* Bottom Contact & Web Strip */
+  .contact-box {
+    margin-top: 4px;
+    padding: 15px 20px;
+    border-radius: 14px;
+    background: rgba(3, 14, 38, 0.90);
+    border: 1px solid rgba(96, 165, 250, 0.40);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.38);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .hotline-line {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 10px;
+    font-size: 16.5px;
+    font-weight: 700;
+    color: #E2E8F0;
+    white-space: nowrap;
+  }
+  .hotline-label {
+    padding: 3px 10px;
+    border-radius: 6px;
+    background: #F59E0B;
+    color: #091326;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .hotline-num {
+    font-size: 19.5px;
+    font-weight: 900;
+    color: #FCD34D;
+    letter-spacing: 0.2px;
+  }
+  .hotline-sub {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #CBD5E1;
+  }
+  .addr-web-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #BFDBFE;
+    white-space: nowrap;
+  }
+  .web-pill {
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(14, 165, 233, 0.22);
+    border: 1px solid rgba(56, 189, 248, 0.55);
+    color: #7DD3FC;
+    font-size: 13px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+  <div class="canvas">
+    <img class="bg-showroom" src="../../anh_tu_den_ong_hoang_bay/%E1%BA%A2nh%20CHQV%20123/1797480345811_2290844618238478648_7084525722859876259_h.jpg" alt="">
+    <img class="bg-hero" src="../assets/images/hero-slide-1.jpg" alt="">
+    <div class="overlay-grad"></div>
+    <div class="accent-glow"></div>
+
+    <div class="top-right-tag">
+      <span class="tag-dot"></span>
+      <span>SHOWROOM CHÍNH HÃNG · LÁI THỬ MIỄN PHÍ</span>
+    </div>
+
+    <div class="content">
+      <div>
+        <div class="brand-row">
+          <div class="v-badge">
+            <svg width="28" height="24" viewBox="0 0 64 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 4L28.5 47.5C30 50.2 34 50.2 35.5 47.5L59 4H47.5L32 33.5L16.5 4H5Z" fill="url(#vg)"/>
+              <defs>
+                <linearGradient id="vg" x1="5" y1="4" x2="59" y2="50" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FFFFFF"/>
+                  <stop offset="1" stop-color="#BAE6FD"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="eyebrow-pill">Đại Lý Ủy Quyền Chính Hãng · Quang Vinh Group</div>
+        </div>
+
+        <div class="headline-block">
+          <div class="title-main">VINFAST QUANG VINH 7</div>
+          <div class="title-accent">
+            <span class="loc-badge">Vũ Thư · Hưng Yên</span>
+            <span class="price-callout">Giá Xe Chính Hãng Từ 9,6 Triệu</span>
+          </div>
+          <div class="subtitle">Trưng bày đủ 31 phiên bản xe máy điện VinFast · Có sẵn xe giao ngay</div>
+        </div>
+      </div>
+
+      <div class="offers-row">
+        <div class="offer-chip offer-chip-strong">
+          <div class="offer-k">Ưu đãi nổi bật</div>
+          <div class="offer-v">Thu Xăng Đổi Điện<br>Lên Tới 6 Triệu/Xe</div>
+        </div>
+        <div class="offer-chip">
+          <div class="offer-k">Quà tặng Quang Vinh 7</div>
+          <div class="offer-v">Bếp Từ Sunhouse<br>+ Thẻ VIP 3 Năm (1,2tr)</div>
+        </div>
+        <div class="offer-chip">
+          <div class="offer-k">Tài chính linh hoạt</div>
+          <div class="offer-v">Trả Góp Nhanh CCCD<br>Cứu Hộ Miễn Phí 1 Năm</div>
+        </div>
+      </div>
+
+      <div class="contact-box">
+        <div class="hotline-line">
+          <span class="hotline-label">Hotline / Zalo</span>
+          <span class="hotline-num">0329.734.916 - 0886.838.194</span>
+          <span class="hotline-sub">(Minh Tú) · CH: 0372.116.288</span>
+        </div>
+        <div class="addr-web-line">
+          <span>33/2 khu Minh Tân 2, xã Vũ Thư, tỉnh Hưng Yên · 07:00 - 20:30</span>
+          <span class="web-pill">vinfast-quang-vinh-7.pages.dev</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
